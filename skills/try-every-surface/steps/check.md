@@ -1,0 +1,12 @@
+# Check what came back
+
+- **Evidence**: confirm each pass's quoted evidence shows the expected, and each fail's shows the observed and contradicts the expected. Walkers run on a cheaper model; a false pass ships the defect and a false fail costs the user a diagnosis. Evidence that doesn't hold goes to one fresh walker at once, before you dig into why, so it walks while you read; still unsettled, the case is unreached, naming what stays unclear.
+- **Fix leads**: for each confirmed fail and broken item, read the code behind it and name where it breaks and the change that would fix it. It stays unconfirmed.
+- **Broken items**: sort each one the verdicts don't already report into one group:
+  - **Caused by this change**: the change caused it or may have, and someone needs to decide on it.
+  - **Worth knowing**: the change caused it and nothing needs deciding.
+  - **Already there**: shown to predate the change, on the default branch or by `git blame` on the code behind it.
+- **Guide**: fold in each environment fix that earns its place, as a new Gotchas entry or a correction to the entry it disproved, removing what the fix made obsolete. Tighten a surface's limits where walkers collided on it or left cases unwalked.
+- **Cleanup**: stop every server, worktree and driver session the run started, servers by PID or port and sessions by their own names, and drop every database copy it made, leaving what was already running. Another session may be running the same app beside you.
+
+Done when every pass's and fail's evidence holds, every fail and broken item has a fix lead, every broken item sits in a group, every environment fix that earns its place is in the guide, and nothing the run started still runs or remains.
