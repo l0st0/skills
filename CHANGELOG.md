@@ -1,5 +1,15 @@
 # l0st0-skills
 
+## 2.0.0
+
+### Major Changes
+
+- [#50](https://github.com/l0st0/skills/pull/50) [`631df52`](https://github.com/l0st0/skills/commit/631df524685c38a305003a8bb33db9a2be00bdd9) Thanks [@l0st0](https://github.com/l0st0)! - explore-like-a-user: removed. try-every-surface's walker brief no longer names a file that overrides walker.md, since only explore-like-a-user used it.
+
+### Patch Changes
+
+- [#50](https://github.com/l0st0/skills/pull/50) [`631df52`](https://github.com/l0st0/skills/commit/631df524685c38a305003a8bb33db9a2be00bdd9) Thanks [@l0st0](https://github.com/l0st0)! - try-every-surface, prune-tests: each SKILL.md now holds the run-wide rules and one pointer per step, and each step's procedure moved word for word into its own file under `steps/`, read as the step starts. try-every-surface, which runs after every change, loads about 3 KB up front instead of 14 KB.
+
 ## 1.8.0
 
 ### Minor Changes
