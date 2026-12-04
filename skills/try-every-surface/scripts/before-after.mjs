@@ -1,9 +1,10 @@
 #!/usr/bin/env node
 // Usage: node before-after.mjs <scratchpad> <out.html>
-// Collects every walker's screens/<case>-before.png, <case>-after.png (optional),
-// <case>-diff.png and <case>.diff under <scratchpad> into one page.
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join, relative } from "node:path";
+// Collects each walker's <scratchpad>/<walker>/screens/: <case>-before.png or
+// <case>-before.txt marks a screen; <case>-after.png, <case>-diff.png and
+// <case>.diff show beside it where they exist.
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, relative, sep } from "node:path";
 
 const [root, out] = process.argv.slice(2);
 if (!root || !out) {
@@ -11,30 +12,35 @@ if (!root || !out) {
   process.exit(2);
 }
 
+// Only one level down: a baseline worktree or anything else in the scratchpad
+// may hold screens/ folders of its own.
 const screens = [];
-const walk = (dir) => {
-  for (const name of readdirSync(dir)) {
-    const path = join(dir, name);
-    if (!statSync(path).isDirectory()) continue;
-    if (name === "screens") {
-      for (const f of readdirSync(path)) {
-        const m = f.match(/^(.+)-before\.png$/);
-        if (m) screens.push({ id: m[1], dir: path, walker: relative(root, dir) });
-      }
-    } else walk(path);
+for (const walker of readdirSync(root, { withFileTypes: true })) {
+  if (!walker.isDirectory()) continue;
+  const dir = join(root, walker.name, "screens");
+  if (!existsSync(dir)) continue;
+  const ids = new Set();
+  for (const f of readdirSync(dir)) {
+    const m = f.match(/^(.+)-before\.(png|txt)$/);
+    if (m) ids.add(m[1]);
   }
-};
-walk(root);
-screens.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }));
+  for (const id of ids) screens.push({ id, dir, walker: walker.name });
+}
+screens.sort((a, b) => a.id.localeCompare(b.id, undefined, { numeric: true }) || a.walker.localeCompare(b.walker));
 
 const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const href = (path) => relative(dirname(out), path).split(sep).map(encodeURIComponent).join("/");
 const img = (dir, file, label) => {
   const path = join(dir, file);
   const body = existsSync(path)
-    ? `<a href="${esc(relative(dirname(out), path))}"><img src="${esc(relative(dirname(out), path))}" alt="${label}"></a>`
+    ? `<a href="${href(path)}"><img src="${href(path)}" alt="${label}"></a>`
     : "<p class=none>none</p>";
   return `<figure><figcaption>${label}</figcaption>${body}</figure>`;
 };
+const images = (dir, id) =>
+  ["before", "after", "diff"].some((k) => existsSync(join(dir, `${id}-${k}.png`)))
+    ? `<div class=row>${img(dir, `${id}-before.png`, "Before")}${img(dir, `${id}-after.png`, "After")}${img(dir, `${id}-diff.png`, "Diff")}</div>`
+    : "";
 const diffText = (dir, id) => {
   const path = join(dir, `${id}.diff`);
   if (!existsSync(path)) return "<p class=none>No text diff.</p>";
@@ -47,7 +53,7 @@ const diffText = (dir, id) => {
 
 const sections = screens.map(({ id, dir, walker }) => `<section>
 <h2>${esc(id)} <small>${esc(walker)}</small></h2>
-<div class=row>${img(dir, `${id}-before.png`, "Before")}${img(dir, `${id}-after.png`, "After")}${img(dir, `${id}-diff.png`, "Diff")}</div>
+${images(dir, id)}
 ${diffText(dir, id)}
 </section>`);
 

@@ -1,6 +1,6 @@
 # Check what came back
 
-- **Evidence**: confirm each pass's quoted evidence shows the expected, and each fail's shows the observed and contradicts the expected. Walkers run on a cheaper model; a false pass ships the defect and a false fail costs the user a diagnosis. Evidence that doesn't hold goes to one fresh walker at once, before you dig into why, so it walks while you read; still unsettled, the case is unreached, naming what stays unclear. A pass whose before shows the expected too proves nothing, since the expected isn't the change's: rewrite the expected and re-walk the case.
+- **Evidence**: confirm each pass's quoted evidence shows the expected, and each fail's shows the observed and contradicts the expected. Walkers run on a cheaper model; a false pass ships the defect and a false fail costs the user a diagnosis. Evidence that doesn't hold goes to one fresh walker at once, before you dig into why, so it walks while you read; still unsettled, the case is unreached, naming what stays unclear. Outside a regression case, a pass whose before shows the expected too proves nothing, since the expected isn't the change's: rewrite the expected and re-walk the case.
 - **Fix leads**: for each confirmed fail and broken item, read the code behind it and name where it breaks and the change that would fix it. It stays unconfirmed.
 - **Broken items**: sort each one the verdicts don't already report into one group:
   - **Caused by this change**: the change caused it or may have, and someone needs to decide on it.

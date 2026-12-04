@@ -17,10 +17,10 @@ Take app facts from the cases, opening source only for an element or string they
 
 A case with a before you walk twice, the baseline first, both at the same size and scroll position with motion settled, capturing and diffing the way the guide's Surfaces says. Arrange the given on both under the same names, so the diff holds only what the change did.
 
-1. **Baseline**, in a driver session of its own, `<walker name>-before`, since the two apps can share a host's storage: walk the given and steps, then save a text snapshot to `screens/<case>-before.txt` and a screenshot to `screens/<case>-before.png`.
-2. **Target**, as usual: save a screenshot to `screens/<case>-after.png`, then diff the text and the screenshot against their befores, the text diff to `screens/<case>.diff` and the image diff to `screens/<case>-diff.png`.
+1. **Baseline**, in a driver session of its own, `<walker name>-before`, since the two apps can share a host's storage: walk the given and steps, then save a text snapshot to `screens/<case>-before.txt` and, where the surface takes one, a screenshot to `screens/<case>-before.png`.
+2. **Target**, as usual: save a screenshot to `screens/<case>-after.png` where you took a before one, then diff each capture against its before, the text diff to `screens/<case>.diff` and the image diff to `screens/<case>-diff.png`.
 
-Read the diff image beside the case: a changed region its expected doesn't explain is a broken item, and a difference each side makes on its own (a clock, a generated id) is noise.
+Read the diffs beside the case: a changed region its expected doesn't explain is a broken item, and a difference each side makes on its own (a clock, a generated id) is noise.
 
 ## Return
 
