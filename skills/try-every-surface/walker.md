@@ -1,6 +1,6 @@
 # Walking cases
 
-You walk the cases in your brief on a target already running, and return one verdict per case. The brief names you, your persona, how you start signed in, the run id, your scratch directory and the guide files for your surfaces.
+You walk the cases in your brief on a target already running, and return one verdict per case. The brief names you, your persona, how you start signed in, the run id, your scratch directory, the baseline where a case has a before, and the guide files for your surfaces.
 ## Walk
 
 Walk every case. Work in your scratch directory and in driver sessions named `<walker name>`, `<walker name>-2` and on, closing only those and `<walker name>-before`. Tag every record you create with `<walker name>-<run id>` and remove the tagged ones when done.
@@ -15,7 +15,10 @@ Take app facts from the cases, opening source only for an element or string they
 
 ## Before and after
 
-A case with a before you walk twice, at one viewport (1280×800 unless the case names a form factor) with reduced motion, and at the same scroll position. First on the baseline, in a driver session `<walker name>-before`, whose cookies stay apart from the target's on the same host: its given and steps, ending on a text snapshot and a viewport screenshot saved as `screens/<case>-before.txt` and `screens/<case>-before.png`. Then on the target as usual, ending on a screenshot saved as `screens/<case>-after.png`, the text diff against the before snapshot in `screens/<case>.diff`, and the pixel diff in the image `screens/<case>-diff.png` (agent-browser: `diff snapshot --baseline <case>-before.txt > <case>.diff`, `diff screenshot --baseline <case>-before.png --output <case>-diff.png`). Arrange the given on both under the same names, so the diff holds only what the change did.
+A case with a before you walk twice, the baseline first, both at the same size and scroll position with motion settled, capturing and diffing the way the guide's Surfaces says. Arrange the given on both under the same names, so the diff holds only what the change did.
+
+1. **Baseline**, in a driver session of its own, `<walker name>-before`, since the two apps can share a host's storage: walk the given and steps, then save a text snapshot to `screens/<case>-before.txt` and a screenshot to `screens/<case>-before.png`.
+2. **Target**, as usual: save a screenshot to `screens/<case>-after.png`, then diff the text and the screenshot against their befores, the text diff to `screens/<case>.diff` and the image diff to `screens/<case>-diff.png`.
 
 Read the diff image beside the case: a changed region its expected doesn't explain is a broken item, and a difference each side makes on its own (a clock, a generated id) is noise.
 

@@ -9,7 +9,7 @@ Each batch is one walker.
 Open the dispatch message on `N cases across M personas, W walkers.`, then one line per case, `C1 · persona · surface — what it walks`. Givens, expecteds and sources stay in the briefs. Dispatch as many walkers at once as every surface holds, and start each queued walker as one finishes. A surface that holds one walker at a time chains its batches end to end: give those batches only the cases that need that surface, and start them first. Give a case that waits on something no given can arrange away (a model's reply, a simulator boot, a build) a walker of its own, and start it first too. Send each this brief, filled in and otherwise as written:
 
 ```
-You are <walker name>, walking as <persona>, starting signed in from <the saved session and how to load it, or: signed out>. The run id is <run id>; your scratch directory is <scratchpad>/<walker name>/. <Where a case has a before: The baseline runs at <its URL>, starting signed in from <its saved session, or: signed out>.>
+You are <walker name>, walking as <persona>, starting signed in from <the saved session and how to load it, or: signed out>. The run id is <run id>; your scratch directory is <scratchpad>/<walker name>/. <Where a case has a before: The baseline runs at <where to reach it: a URL, a device, a binary>, starting signed in from <its saved session, or: signed out>.>
 
 Before the first case, read <the absolute path of this skill's walker.md> for how to walk and return, and <the guide files holding these cases' surfaces, its Data and its Gotchas>.
 
