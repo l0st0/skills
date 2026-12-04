@@ -2,6 +2,8 @@
 
 Write the details first, to `<scratchpad>/try-every-surface-<run id>.md`: per failure its observed, expected, steps a person takes to see it, evidence and fix lead; per broken item its proof and fix lead; per beyond-the-spec item the hunk it comes from; then the path of every walker's `return.md`. The report stays short because the details are one question away, even after the walker returns have left your context.
 
+When a case had a before, build the before/after page, `node <this skill>/scripts/before-after.mjs <scratchpad> <scratchpad>/try-every-surface-<run id>.html`, and open it for the user: each screen's before, after and diff image side by side over its text diff.
+
 Then report exactly this:
 
 ```
@@ -41,6 +43,7 @@ N cases across M personas: P pass, F fail, U unreached · B possibly broken by t
 - AC6 unobservable — not checked by running
 - Beyond the spec: <what the change also does, in plain words> — not walked
 
+- **Before/after:** <the page's path> · <N screens, K changed>
 - **Guide:** <each entry added, corrected or cut>
 - **Stopped:** <servers, sessions>
 ```
@@ -51,4 +54,4 @@ N cases across M personas: P pass, F fail, U unreached · B possibly broken by t
 - An entry ends at its Where line. The cause, the fix lead, whether the case itself was wrong, what predates the change and which walkers saw it all go to the details file: a paragraph under the entry makes the reader weigh your diagnosis before they've decided the entry matters, and the group it sits in already says whether it's this change's.
 - Number the broken items on from the failures, so every entry has its own number. B counts **Caused by this change**.
 
-Done when the details file holds every failure's observed, expected, steps, evidence and fix lead; the report holds only the template's lines, tally first and footer last, with nothing after any entry's Where line; every Fail and broken-item entry is three short lines cut down from a walker's return; and every case has exactly one verdict.
+Done when the details file holds every failure's observed, expected, steps, evidence and fix lead; the before/after page is open where a case had a before; the report holds only the template's lines, tally first and footer last, with nothing after any entry's Where line; every Fail and broken-item entry is three short lines cut down from a walker's return; and every case has exactly one verdict.
