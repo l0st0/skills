@@ -1,5 +1,11 @@
 # l0st0-skills
 
+## 2.1.0
+
+### Minor Changes
+
+- [#52](https://github.com/l0st0/skills/pull/52) [`102eb45`](https://github.com/l0st0/skills/commit/102eb45852bb8c26d304732cea4ebbdd5bfba8d7) Thanks [@l0st0](https://github.com/l0st0)! - try-every-surface: a case ending on a screen the default branch also has now gets a before, walked on the branch's merge-base running beside the change. The report links one page with each screen's before, after and pixel diff over its text diff.
+
 ## 2.0.0
 
 ### Major Changes
