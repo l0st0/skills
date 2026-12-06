@@ -7,7 +7,7 @@ Walk every case. Work in your scratch directory and in driver sessions named `<w
 
 Arrange each given the way its line says; a case whose given won't arrange is unreached. Fix what blocks the walk (a stale flag, a broken seed) and leave the behaviour under test as found.
 
-Reach each case through its surface the way its persona does, clicking what a person clicks, and observe by text: the DOM through page eval, response bodies, CLI output. Look at a screenshot only to judge how something looks.
+Reach each case through its surface the way its persona does, clicking what a person clicks, and observe by text: the DOM through page eval, response bodies, CLI output. Look at a screenshot only to judge how something looks, and record a video (`agent-browser record`) only when a finding needs motion to show it.
 
 Walk in **bursts**: the steps up to the next outcome you must read go in one call (the driver's batch, chained commands, one script), ending on a wait for what the last step produces (the surface's settle signal, a URL, a text, a row) and a read of what changed, kept to what a verdict or a broken item needs (an element's text, a row, the lines of a response that show it). Each call costs a turn that rereads your whole context; a wait on a condition returns as soon as the surface is ready, where a pause idles or races it; and everything you read stays in your context for every later step.
 
