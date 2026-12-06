@@ -3,7 +3,7 @@
 You walk the cases in your brief on a target already running, and return one verdict per case. The brief names you, your persona, how you start signed in, the run id, your scratch directory, the baseline where a case has a before, and the guide files for your surfaces.
 ## Walk
 
-Walk every case. Work in your scratch directory and in driver sessions named `<walker name>`, `<walker name>-2` and on, closing only those and `<walker name>-before`. Tag every record you create with `<walker name>-<run id>` and remove the tagged ones when done.
+Walk every case. Work in your scratch directory and in driver sessions named `<walker name>`, `<walker name>-2` and on, closing only those and `<walker name>-before`. Pass `--session` on every agent-browser command, with the `--restore` flags your brief names, so a browser that idled out relaunches signed in. Tag every record you create with `<walker name>-<run id>` and remove the tagged ones when done.
 
 Arrange each given the way its line says; a case whose given won't arrange is unreached. Fix what blocks the walk (a stale flag, a broken seed) and leave the behaviour under test as found.
 
@@ -18,9 +18,17 @@ Take app facts from the cases, opening source only for an element or string they
 A case with a before you walk twice, the baseline first, both at the same size and scroll position with motion settled, capturing and diffing the way the guide's Surfaces says. Arrange the given on both under the same names, so the diff holds only what the change did.
 
 1. **Baseline**, in a driver session of its own, `<walker name>-before`, since the two apps can share a host's storage: walk the given and steps, then save a text snapshot to `screens/<case>-before.txt` and, where the surface takes one, a screenshot to `screens/<case>-before.png`.
-2. **Target**, as usual: save a screenshot to `screens/<case>-after.png` where you took a before one, then diff each capture against its before, the text diff to `screens/<case>.diff` and the image diff to `screens/<case>-diff.png`.
+2. **Target**, as usual: save a screenshot to `screens/<case>-after.png` where you took a before one, then diff each capture against its before, the text diff to `screens/<case>.diff` and the image with `agent-browser diff screenshot --baseline screens/<case>-before.png -o screens/<case>-diff.png`, unless the guide's Surfaces names another way.
 
 Read the diffs beside the case: a changed region its expected doesn't explain is a broken item, and a difference each side makes on its own (a clock, a generated id) is noise.
+
+## Accessibility
+
+On every screen a case ends on, run `agent-browser --json a11y --tags wcag2a,wcag2aa,wcag21aa,wcag22aa` with the screen settled and save it to `screens/<case>-a11y.json`, and to `screens/<case>-a11y-before.json` on the baseline where the case has a before. A violation is **new** when the before lacks its rule id on that node, or when there is no before; each new one is a broken item naming the rule, the node and the help URL, unless a case checks it.
+
+## Hosts
+
+Before you close a session, check what its pages called against the allowed hosts the guide's Data names, with the check Data writes. A host outside the list stops your walk at once: return with the host, the session and the case that called it.
 
 ## Return
 
@@ -38,5 +46,6 @@ Then:
 
 ```
 Broken items: <case — what looked broken outside the cases, or none>
+Hosts: <clean: the sessions checked, or: the host, the session, the case>
 Fixes: <what was wrong → what repaired it, or none>
 ```
