@@ -24,7 +24,7 @@ Read the diffs beside the case: a changed region its expected doesn't explain is
 
 ## Accessibility
 
-On every screen a case ends on, run `agent-browser --json a11y --tags wcag2a,wcag2aa,wcag21aa,wcag22aa` with the screen settled and save it to `screens/<case>-a11y.json`, and to `screens/<case>-a11y-before.json` on the baseline where the case has a before. A violation is **new** when the before lacks its rule id on that node, or when there is no before; each new one is a broken item naming the rule, the node and the help URL, unless a case checks it.
+On a browser screen, unless the guide's Surfaces names another audit, run `agent-browser --json a11y --tags wcag2a,wcag2aa,wcag21aa,wcag22aa` on every screen a case ends on, with the screen settled, and save it to `screens/<case>-a11y.json`, and to `screens/<case>-a11y-before.json` on the baseline where the case has a before. A violation is **new** when the before lacks its rule id on that node, or when there is no before; each new one is a broken item naming the rule, the node and the help URL, unless a case checks it.
 
 ## Hosts
 
