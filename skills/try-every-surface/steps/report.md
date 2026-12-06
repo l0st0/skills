@@ -44,7 +44,7 @@ N cases across M personas: P pass, F fail, U unreached · B possibly broken by t
 - Beyond the spec: <what the change also does, in plain words> — not walked
 
 - **Before/after:** <the page's path> · <N screens, K changed> · <no before for C3: why>
-- **Accessibility:** <N screens audited · K new violations, numbered above>
+- **Accessibility:** <N screens audited · K new violations, numbered above · C not compared: the cases>
 - **Hosts:** <clean: S sessions against the allowed hosts>
 - **Guide:** <each entry added, corrected or cut>
 - **Stopped:** <servers, sessions>
