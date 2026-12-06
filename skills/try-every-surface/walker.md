@@ -28,7 +28,7 @@ On a browser screen, unless the guide's Surfaces names another audit, run `agent
 
 ## Hosts
 
-Before you close a session, check what its pages called against the allowed hosts the guide's Data names, with the check Data writes. A host outside the list stops your walk at once: return with the host, the session and the case that called it.
+Check what a session's pages called against the allowed hosts the guide's Data names, with the check Data writes, at the end of each case's last burst and before you close the session: a browser that relaunches starts with an empty request log. A host outside the list stops your walk at once: return with the host, the session and the case that called it.
 
 ## Return
 
