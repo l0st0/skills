@@ -54,10 +54,10 @@ The checks adapt material from Addy Osmani's [agent-skills](https://github.com/a
 Give it a spec, a PR, a branch or a one-line description. It then:
 
 1. Writes test cases. Each one has an expected result, a persona to run as, and a place to check the result.
-2. Starts the app locally, seeds data and signs in.
+2. Starts the app locally, on its production build where it has one, seeds data and signs each persona into a saved browser session. When a case has a before, it starts the branch's starting point beside it with sessions of its own.
 3. Hands the cases to sub-agents on a cheaper model. They run in parallel, each taking a batch of one persona's cases.
 4. Checks every failure against the evidence the sub-agent quoted, and reads the code for a likely fix. It also checks whether anything else that looked broken was already broken before the change.
-5. Reports each case as passed, failed or unreached.
+5. Reports each case as passed, failed or unreached, with a screenshot diff per screen against the starting point, any new accessibility violations, and whether a page called a host outside the guide's allowed hosts. Such a host stops the run for you.
 
 The sub-agents need a way to use each place the change shows up: an automation skill or MCP server for the app's interface, or the project's own end-to-end test harness.
 
