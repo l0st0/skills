@@ -52,14 +52,24 @@ Findings are claims. Doubt findings go through its own reconcile step; check eve
 - **Covered**: something the subagent did not see already handles it (another layer, a repo decision, the framework). Drop it, noting what covers it.
 - **Wrong**: the code does not do what the finding says. Drop it.
 
+Then take every real blocker and should-fix, Doubt's included, up the **proof** ladder as far as a test or script can reach, and record the rung it stopped on:
+
+1. **said**: the lens says so.
+2. **pointed**: a `file:line` shows the cause.
+3. **walked**: a step-by-step trace from a trigger reaches the harm.
+4. **ran**: a test or script that calls the real code fails on it.
+5. **reproduced**: the running app shows it.
+
+Aim every blocker at **ran**: write its proof as a test in the repo's own runner, run it, keep its output, and delete the file, so the pass leaves the tree as it found it. A proof that passes makes the finding Wrong.
+
 Then a finding two lenses raise is reported once, with the worse consequence. A finding a code review already reported in this conversation is not repeated. A real finding whose cause predates the change (the same code exists at the merge-base) stays, labelled `pre-existing`, so it is not mistaken for something this change broke.
 
-The step is done when every finding is classified. Then write the report once. The lens shape (quoted hunks, `Rule:`) is for verifying; the report is for a person deciding what to fix, so group by what to do, not by lens, and say each finding in plain words:
+The step is done when every finding is classified and every real blocker and should-fix has its rung. Then write the report once. The lens shape (quoted hunks, `Rule:`) is for verifying; the report is for a person deciding what to fix, so group by what to do, not by lens, and say each finding in plain words:
 
 ```
 ## Fix before merge          ← blocker and should-fix, grouped under ### <what it puts at risk>
 1. **<What goes wrong, for whom, in plain words.>** <One sentence of how, if needed.>
-   *Fix:* <the change>. `file:line`
+   *Proof:* <rung>, <the command or trace that shows it>. *Fix:* <the change>. `file:line`
 ## Worth doing later         ← consider, one terse bullet per item, grouped by area
 ## Checked and fine          ← what was dropped or verified, one line each
 ```
@@ -80,4 +90,4 @@ The pass reports; it changes code only when the user asks. "Fix 1–4" settles *
 
 Ask about every debatable one in a single round of questions before touching code, so the fixing then runs without interruption. Each question names the finding's number, the options with what each costs, and your pick first, marked recommended; "leave it" is an option when skipping is defensible.
 
-Then fix as answered, rerun the repo's gate, and paste its output. End by listing every `blocker` left unfixed, by choice or by answer, as outstanding.
+A blocker proven at **ran** starts its fix from that proof: the test goes back into the suite, red, and the fix turns it green, so it stays as the fix's guard. Then fix as answered, rerun the repo's gate, and paste its output. End by listing every `blocker` left unfixed, by choice or by answer, as outstanding.

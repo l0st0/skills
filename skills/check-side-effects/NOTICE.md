@@ -1,10 +1,12 @@
 # Notice
 
-The lens reference files adapt material from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (`security-and-hardening`, `constraint-driven-development`, `doubt-driven-development`, `deprecation-and-migration`, `performance-optimization`), used under the MIT License:
+The lens reference files adapt material from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) (`security-and-hardening`, `constraint-driven-development`, `doubt-driven-development`, `deprecation-and-migration`, `performance-optimization`), and the proof ladder in SKILL.md adapts `blast-radius` from [michael-denyer/pstack-claude](https://github.com/michael-denyer/pstack-claude), a port of Lauren Tan's pstack. Both are used under the MIT License:
 
 MIT License
 
 Copyright (c) 2025 Addy Osmani
+Copyright (c) 2026 Lauren Tan
+Copyright (c) 2026 Michael Denyer
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
