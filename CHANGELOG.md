@@ -1,5 +1,19 @@
 # l0st0-skills
 
+## 2.2.0
+
+### Minor Changes
+
+- [#56](https://github.com/l0st0/skills/pull/56) [`3f2ecb4`](https://github.com/l0st0/skills/commit/3f2ecb4cd3fba3f00639452f26abaa624aa4373f) Thanks [@l0st0](https://github.com/l0st0)! - check-side-effects: every real blocker and should-fix now reports how far it was proven, from said to reproduced. A blocker is proven with a test that fails on the real code, and its fix turns that test green and keeps it.
+
+- [#54](https://github.com/l0st0/skills/pull/54) [`4cfca94`](https://github.com/l0st0/skills/commit/4cfca944c3d0d582430192cbcb3f00f350dbbcad) Thanks [@l0st0](https://github.com/l0st0)! - try-every-surface: walks run on the production build where the guide's Run names one, compare each screen with `agent-browser diff screenshot --baseline`, audit accessibility with `agent-browser a11y` on every screen a case ends on, and end on a check of the hosts each page called against the allowed hosts in the guide's Data. Personas sign into named, restored agent-browser sessions, the baseline gets its own, and the guide-writing reference adds the allowed hosts line and what a repo's verify skill reads.
+
+### Patch Changes
+
+- [#54](https://github.com/l0st0/skills/pull/54) [`4cfca94`](https://github.com/l0st0/skills/commit/4cfca944c3d0d582430192cbcb3f00f350dbbcad) Thanks [@l0st0](https://github.com/l0st0)! - try-every-surface: every agent-browser command that opens, restores or checks a session passes the guide's fixed namespace first (a house repo's `--namespace <repo>`), so a persona signed in once stays signed in across agent sessions.
+
+- [#54](https://github.com/l0st0/skills/pull/54) [`4cfca94`](https://github.com/l0st0/skills/commit/4cfca944c3d0d582430192cbcb3f00f350dbbcad) Thanks [@l0st0](https://github.com/l0st0)! - try-every-surface: the guide's session-id command takes `--prefix <persona>` instead of `<repo>-<persona>`, since the fixed namespace already keeps repos apart and the longer name overflowed macOS's socket path limit.
+
 ## 2.1.0
 
 ### Minor Changes
