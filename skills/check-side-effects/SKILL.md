@@ -1,6 +1,6 @@
 ---
 name: check-side-effects
-description: "Sweep a finished change for what it makes possible that nobody intended: security holes, breaking changes, slow paths, weakened checks. Use when a finished branch is about to merge, or a skill such as a landing step asks for a risk pass."
+description: "Sweep a finished change for what it makes possible that nobody intended: security holes, breaking changes, slow paths, weakened checks. Use when a finished branch is about to merge, or a skill such as verify-change asks for a risk pass."
 license: MIT
 ---
 
@@ -29,6 +29,7 @@ Read the diff's file list and hunks, then select:
 | Compatibility | changes a shape something outside this deploy reads or writes: a database migration, schema or backfill; an API, webhook, event or queue payload; a route, exported API or RPC signature; persisted client state; an env var, config key or flag name |
 | Performance | adds or changes queries, list or collection endpoints, data loaders, caching, or heavy client dependencies |
 | Doubt | carries a high-stakes claim: authorization logic, money, deletion or other irreversible writes, concurrency, a migration of live data |
+| Observability | adds an outside call, a background job, a queue consumer or webhook handler, or a new error path |
 
 Every lens is either selected or skipped with a one-line reason.
 
@@ -78,7 +79,7 @@ Number every fix-before-merge item, one per finding, so the user can answer "fix
 
 ## 6. Fix on request
 
-The pass reports; it changes code only when the user asks. "Fix 1–4" settles *which* findings, not always *how*. Before editing, sort the chosen findings:
+The pass reports; it changes code only when the user asks. Args that ask for fixes, as verify-change's do, are that request. "Fix 1–4" settles *which* findings, not always *how*. Before editing, sort the chosen findings:
 
 - **Clear-cut**: one fix a reasonable reviewer would pick, staying inside the change. Just do it; asking here is noise.
 - **Debatable**: the fix is the user's call, when any of these holds:
@@ -88,6 +89,6 @@ The pass reports; it changes code only when the user asks. "Fix 1–4" settles *
   - it overrides or would need a documented decision;
   - you doubt the finding deserves a fix at all.
 
-Ask about every debatable one in a single round of questions before touching code, so the fixing then runs without interruption. Each question names the finding's number, the options with what each costs, and your pick first, marked recommended; "leave it" is an option when skipping is defensible.
+Ask about every debatable one in a single round of questions before touching code, so the fixing then runs without interruption. Each question names the finding's number, the options with what each costs, and your pick first, marked recommended; "leave it" is an option when skipping is defensible. Args that say to decide on your own replace that round: take your pick on each debatable finding, list it as a decision with the other options, and leave unfixed what a revert can't undo.
 
 A blocker proven at **ran** starts its fix from that proof: the test goes back into the suite, red, and the fix turns it green, so it stays as the fix's guard. Then fix as answered, rerun the repo's gate, and paste its output. End by listing every `blocker` left unfixed, by choice or by answer, as outstanding.
