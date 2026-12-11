@@ -1,51 +1,66 @@
 ---
 name: try-every-surface
-description: Run a finished change on every surface it touches and report what it actually does.
-disable-model-invocation: true
+description: Run a change in the app and check it where people meet it, on screens, API and CLI, then fix what is safely fixable. Use when a change needs checking in the running app, or a skill such as verify-change asks for a walk.
 license: MIT
 ---
 
 # Try every surface
 
-The last gate after code review: the diff was read, now the built thing runs. Walkers walk the cases; the rest is yours.
+Run the change and look at it the way the people who use it will, then fix what is broken. The tests and type checks already ran; this is the check they can't make: what the running app shows.
 
-Every sub-agent you send for legwork, a walker or a search through the repo, runs one model tier below yours, when there is one: the judgement is in the cases, and walking and searching are legwork.
+## 1. Scope
 
-The run lasts as long as its longest **chain**, and most of that chain is your own turns, each one rereading your whole context. Work in **bursts**: the files, searches and commands one question needs go in one call. Start whatever runs long (a build, a database copy, a server boot, a walker) in the background the moment you know it's needed, and carry on with whatever doesn't need its answer while it runs.
+The scope is what the user named; otherwise it is the **diff**: the branch against its merge-base with the default branch, uncommitted edits included. A spec or ticket in the conversation says what the change was meant to do.
 
-Every file you change stays uncommitted for the user to review. Commit, push, open a PR or post only on a yes that names that action; a general "ok" approves none of them. Guide edits go in a commit of their own.
+When the diff changes no runtime behaviour (docs, types or tests only), say so in one line and stop.
 
-Read each step's file when you reach it, so later steps stay out of your context until you need them; where steps overlap, the step says when to read the next one early.
+Done when you have listed each **surface** the scope reaches: a screen, an endpoint, a command, a job.
 
-## 1. Derive the cases
+## 2. Run the app
 
-Take the first input that exists:
+Read the repo's local testing guide: `docs/local-testing.md`, or the `README.md` of a `docs/local-testing/` folder and the files it points you to. With no guide, use a run recipe the repo keeps (`.claude/skills/run-*/`, `.claude/skills/verify/`), else its `package.json` scripts and README. Start the app from the working tree, on ports of your own, and leave any server already running alone.
 
-1. what the user passed: a spec, ticket, PR or sentence
-2. a spec or ticket referenced from the branch's commits
-3. the branch's PR
-4. the **diff** of the branch against the default branch, uncommitted edits included
+A run writes only to local stores or stand-ins. A target that would write to production or an outside service, or a page that calls a host outside the guide's allowed hosts, stops the run: tell the user what called where.
 
-With no input, ask what to test. The user's words set the scope, so a spec found on the branch supplies expecteds only for what they named.
+What only the user knows, such as a test account or a secret, ask for. When something cost you real time to work out (a sign-in, a seed, a port, a gotcha), add it to the guide the way [local-testing-guide.md](local-testing-guide.md) says, and correct any entry that proved wrong.
 
-When the change alters no runtime behaviour (docs, types, tests, or config with no runtime effect; a change to app source always has some), report `Nothing to walk: <why>.` and stop. Otherwise, once the input shows which surfaces the change touches, start their target in the background the way [steps/target.md](steps/target.md) says, and derive the cases while it comes up, following [steps/cases.md](steps/cases.md) to its Done when.
+Done when every surface in the scope answers, signed in as whoever uses it.
 
-## 2. Prepare the target
+## 3. Walk
 
-Follow [steps/target.md](steps/target.md) to its Done when. Dispatch a batch (step 3) as soon as target.md's Done when holds for that batch's cases, and prepare the rest while it walks.
+Reach each surface the way its user does: click what a person clicks, call the API or CLI as a developer would. Arrange the data it needs to show anything first, since an empty list proves nothing. Read what it shows as text (the DOM, the response, the output), and look at a screenshot to judge how it looks.
 
-## 3. Dispatch the walkers
+On a screen, check that it:
 
-Follow [steps/dispatch.md](steps/dispatch.md) to its Done when.
+- **works**: the change does what it set out to, and every control, link and way back or out goes where it says;
+- **reads right**: no typos, placeholder text, raw keys (`form.error.required`), `undefined`, `NaN` or `[object Object]`, and no wording that contradicts what happens;
+- **fits**: nothing overflows, clips or overlaps, on the guide's first device and at phone width;
+- **handles its states**: empty, loading, error, and long or odd input (a 200-character name, an emoji, markup);
+- **stays quiet**: no console errors or failed requests the change causes;
+- passes the accessibility audit the guide names, when it names one.
 
-## 4. Check what came back
+On an API or CLI, check the intended path and empty, invalid and error input: the status, the shape and the message each make sense.
 
-Read [steps/check.md](steps/check.md) before the first walker returns. Check each walker's return as it lands, while the rest still walk, and follow the file to its Done when.
+A page that loads is no pass; a pass is what the surface showed matching what the change meant.
 
-## 5. Report
+**A big scope**, such as a whole spec, splits by area: a screen, a flow, the API. Send up to 4 sub-agents at once, one model tier below yours, each with its area, how to reach the running app and sign in, and this section. They change no code and report each finding with where it shows, the steps to see it and what it showed. You fix.
 
-Follow [steps/report.md](steps/report.md) to its Done when.
+Done when every surface in the scope was walked, or is noted as not checked with why.
 
-When the user asks about a numbered entry, answer from the details file.
+## 4. Fix
 
-After the report, re-walk a case or fix the change only on the user's go-ahead, and report a re-walk only from its walker's return.
+Sort each finding:
+
+- **Safe fix**: one obvious fix, inside the code the change touched. Make it.
+- **Judgement call**: two sound fixes, a wording to choose, a fix outside the change, or a bug that predates it. Take the pick you would recommend, make it, and note the decision.
+- **Open**: anything a revert can't undo (real data, an outside service, secrets, auth or permissions). Leave it unfixed.
+
+Recheck each fix on its surface; one that still fails after a second try is open. A logic fix gets a test where the repo already tests that layer and the bug could come back. Then run the repo's quick check (its `check:changed`, else its tests and type check).
+
+Commit the fixes on top, in one commit, when the change is committed, and leave them uncommitted with it when it isn't. Push nothing.
+
+Done when every finding is fixed, decided or open, and the repo's check passes.
+
+## 5. Finish
+
+Stop every server and browser session you started. End with what you fixed; each decision as its question, your pick and the other options, numbered so the user can say "change 2"; what is open; and what you couldn't check and why.
