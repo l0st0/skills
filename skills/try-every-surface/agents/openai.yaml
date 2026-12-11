@@ -1,5 +1,5 @@
 interface:
   display_name: "Try Every Surface"
-  short_description: "Run a finished change on every surface it touches"
+  short_description: "Run a change in the app and fix what is broken where people meet it"
 policy:
-  allow_implicit_invocation: false
+  allow_implicit_invocation: true

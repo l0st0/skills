@@ -1,15 +1,14 @@
 # skills
 
-Three skills. Two check a change after you've written it:
+Four skills. Three check a change after you've written it:
 
-- `check-side-effects` reads the diff for side effects nobody intended: security holes, changes that break code still running, slow paths, weakened checks.
-- `try-every-surface` runs the app and checks that the change works everywhere it shows up: the interface, the API, the database.
+- `verify-change` runs the other two, corrects the docs the change made stale, and reviews the fixes they made.
+- `check-side-effects` reads the diff for side effects nobody intended: security holes, changes that break code still running, slow paths, weakened checks, failures nobody would see.
+- `try-every-surface` runs the app, checks the change where people meet it, and fixes what is broken.
 
-The third, `prune-tests`, cuts the tests that cost CI time and catch nothing.
+The fourth, `prune-tests`, cuts the tests that cost CI time and catch nothing.
 
-Type `/check-side-effects`, `/try-every-surface` or `/prune-tests` to run one (`$check-side-effects`, `$try-every-surface` or `$prune-tests` in Codex). `try-every-surface` and `prune-tests` start only when you type them; `check-side-effects` can also be called by the model or another skill, such as a step that lands a branch.
-
-Run `check-side-effects` and `try-every-surface` after code review. Code review checks the diff against the repo's standards and the spec. `check-side-effects` looks for what the change breaks or opens up beyond that, and `try-every-surface` runs it. Each works without the other.
+Type `/verify-change`, `/check-side-effects`, `/try-every-surface` or `/prune-tests` to run one (`$verify-change` and so on in Codex). `verify-change` and `prune-tests` start only when you type them; the other two can also be called by the model or another skill.
 
 ## Install
 
@@ -26,6 +25,17 @@ Claude Code, as a plugin:
 /plugin install l0st0-skills@l0st0
 ```
 
+## Verify change
+
+Type it once a change is implemented and reviewed, before it lands. It runs four steps, each fixing what it finds and committing on top:
+
+1. `check-side-effects`, skipped for a small diff that touches no auth, payments, data access, config or env.
+2. `try-every-surface` on the running app.
+3. A pass over the docs and agent instructions for lines the change made wrong.
+4. A code review of only the fixes the first three made.
+
+It decides judgement calls itself and lists each one, so you can reverse it, and leaves alone anything a revert can't undo: real data, outside services, secrets, auth and permissions. It records what it did in `.git/verify-change.md` for a landing step to read.
+
 ## Check side effects
 
 Give it a commit or branch to compare against. Without one, it compares against the point where your branch left the default branch, uncommitted work included.
@@ -36,6 +46,7 @@ It always checks whether the change lowered a bar: a silenced linter or type err
 - Compatibility, when it changes something that code outside the deploy still reads: a migration, an API payload, a route, an env var.
 - Performance, when it adds queries, list endpoints, caching or heavy client dependencies.
 - Doubt, when a mistake would be expensive: authorization, money, deletion, concurrency, migrating live data.
+- Observability, when it adds an outside call, a background job or a new error path: a failure there should leave a trace someone reads.
 
 Each check runs as its own sub-agent, all in parallel. It then checks every finding against the code and drops the ones that are wrong, already handled elsewhere, or accepted by a decision written down in the repo.
 
@@ -45,42 +56,20 @@ The report has three parts:
 2. Things to do later.
 3. What it checked and found fine.
 
-It changes no code until you pick fixes, for example "fix 1–3". If any of them needs a decision from you, it asks all those questions at once before editing. Then it reruns the repo's own checks.
+It changes no code until you pick fixes, for example "fix 1–3". If any of them needs a decision from you, it asks all those questions at once before editing. Then it reruns the repo's own checks. Called by `verify-change`, it fixes and decides without asking.
 
 The checks adapt material from Addy Osmani's [agent-skills](https://github.com/addyosmani/agent-skills). See [NOTICE.md](skills/check-side-effects/NOTICE.md).
 
 ## Try every surface
 
-Give it a spec, a PR, a branch or a one-line description. It then:
+Give it what to check, or nothing to check the branch's diff. It starts the app from your working tree and looks at each screen, endpoint or command the change reaches the way its users would:
 
-1. Writes test cases. Each one has an expected result, a persona to run as, and a place to check the result.
-2. Starts the app locally, on its production build where it has one, seeds data and signs each persona into a saved browser session. When a case has a before, it starts the branch's starting point beside it with sessions of its own.
-3. Hands the cases to sub-agents on a cheaper model. They run in parallel, each taking a batch of one persona's cases.
-4. Checks every failure against the evidence the sub-agent quoted, and reads the code for a likely fix. It also checks whether anything else that looked broken was already broken before the change.
-5. Reports each case as passed, failed or unreached, with a screenshot diff per screen against the starting point, any new accessibility violations, and whether a page called a host outside the guide's allowed hosts. Such a host stops the run for you.
+- on a screen: that the change works, the text makes sense, nothing overflows at phone width, empty, loading and error states hold, and the console stays clean;
+- on an API or CLI: the intended path, plus empty, invalid and error input.
 
-The sub-agents need a way to use each place the change shows up: an automation skill or MCP server for the app's interface, or the project's own end-to-end test harness.
+It fixes what has one obvious fix inside the change, rechecks it, and runs the repo's quick check. A big change is split by area across up to four sub-agents that report, and it fixes what they find.
 
-### The report
-
-Each failure gets three short lines: what's wrong, what should happen, and where to see it. Each unreached case says what blocked it and how to reach it.
-
-After the cases come other things that looked broken along the way. If there's a spec, the report also shows where each acceptance criterion stands.
-
-Steps, evidence and a lead on the fix for every entry go to a separate details file. Ask about any numbered entry to see them.
-
-### The first run
-
-The first time, it sets up local testing with you:
-
-1. It works out what it can from the repo.
-2. It asks you about the rest, such as how to seed data or what catches outgoing email.
-3. It tests each answer by running it.
-4. It writes the result to `docs/local-testing.md`, plus any setup files.
-
-Every file it changes stays uncommitted. It commits, pushes, opens a PR or posts a comment only when you explicitly say yes to that step.
-
-Later runs read the guide and fix anything in it that's gone stale. When a sub-agent had to fix something that would block a run on any change, it adds that fix to the guide so the next run doesn't hit the same problem.
+It learns how to run the app from `docs/local-testing.md`, else a `/run` or `/verify` recipe, else `package.json` and the README, and adds to the guide what cost it time to work out. [local-testing-guide.md](skills/try-every-surface/local-testing-guide.md) sets the guide's shape. It needs a way to drive each surface: a browser automation skill or MCP server for screens.
 
 ## Prune tests
 
