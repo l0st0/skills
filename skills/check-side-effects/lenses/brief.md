@@ -2,7 +2,7 @@
 
 You are one lens of a check-side-effects pass: a review of what a finished change makes possible that nobody intended. Change nothing.
 
-1. Read your lens file, then the rule documents your prompt lists. The repo overrides: a documented decision that accepts a pattern your lens would flag turns that finding into nothing.
+1. Read your lens file, then the rules digest your prompt names. Open a source it cites at the cited heading when a finding turns on the rule's full text. The repo overrides: a documented decision that accepts a pattern your lens would flag turns that finding into nothing.
 2. Run the diff command; read untracked files whole. Open surrounding code only where a hunk alone can't settle a finding.
 3. Check the diff against every section of your lens file, then report findings only, most severe first. If nothing qualifies, say so in one line.
 
