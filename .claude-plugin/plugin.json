@@ -1,7 +1,7 @@
 {
   "name": "l0st0-skills",
   "description": "Verify a finished change: sweep it for side effects, run it on every surface it touches and fix what is broken, then review the fixes; and cut the tests that catch nothing",
-  "version": "0.0.0",
+  "version": "1.0.0",
   "author": {
     "name": "l0st0"
   },
