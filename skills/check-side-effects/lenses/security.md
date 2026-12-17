@@ -4,7 +4,7 @@ Trust follows who **wrote** a value, not which channel delivered it: a request b
 
 ## 1. Threat-model the touched boundaries
 
-List every boundary the diff adds or changes: where untrusted data enters, and which asset sits behind it (credentials, personal data, another tenant's records, admin actions, money, storage). For each, ask the STRIDE questions and keep only the ones with a concrete answer in this diff. Where the rule documents define who may do what, measure against them.
+List every boundary the diff adds or changes: where untrusted data enters, and which asset sits behind it (credentials, personal data, another tenant's records, admin actions, money, storage). For each, ask the STRIDE questions and keep only the ones with a concrete answer in this diff. Where the rules digest defines who may do what, measure against it.
 
 ## 2. Walk the controls the diff touches
 

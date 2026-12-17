@@ -12,11 +12,11 @@ Code review asks whether the change follows the standards and the spec; this pas
 
 Run [scripts/scope.sh](scripts/scope.sh) with the fixed point the user named, else the one a code review earlier in this conversation used, else no argument. On exit 2 or a `== note` line, resolve what it reports before going on, asking the user when the conversation doesn't settle it.
 
-## 2. Collect the repo's rules
+## 2. Write the rules digest
 
-From the script's list and the agent instructions it points at, note the paths of: agent instructions, documented standards and sanctioned exceptions, decisions (ADRs) and glossary, and the gate.
+The lenses share one **rules digest**: the repo's rules cut to this diff, read once. When `$(git rev-parse --git-dir)/rules-digest.md` names this diff's merge-base as its `base`, use it. Otherwise write it as [rules-digest.md](rules-digest.md) says.
 
-Done when each of the four kinds has its paths, or is noted as absent.
+Done when the digest names this merge-base.
 
 ## 3. Pick the lenses
 
@@ -40,7 +40,7 @@ When Doubt is selected, read [lenses/doubt.md](lenses/doubt.md) and do its claim
 ```
 <Lens> lens. Read <skill dir>/lenses/brief.md, then <skill dir>/lenses/<lens>.md.
 Repo: <repo root>. Diff: git diff <merge-base>. Untracked: <files or none>.
-Commits: <list>. Rule documents: <agent instructions, standards, and the ADRs and docs whose titles bear on this lens>.
+Commits: <list>. Rules digest: <its path>.
 ```
 
 Done when every lens has answered in the shape its prompt asks for.
