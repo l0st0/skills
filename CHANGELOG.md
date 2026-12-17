@@ -1,5 +1,11 @@
 # l0st0-skills
 
+## 1.1.0
+
+### Minor Changes
+
+- [#61](https://github.com/l0st0/skills/pull/61) [`8abac03`](https://github.com/l0st0/skills/commit/8abac036bad408595cd43ba4a35a87b5f575045f) Thanks [@l0st0](https://github.com/l0st0)! - check-side-effects and verify-change: the repo's rules are read once per change into a rules digest cut to the diff, and every lens and the review's Standards axis read the digest instead of each rule document whole.
+
 ## 1.0.0
 
 ### Major Changes
