@@ -28,12 +28,14 @@ Build the change and review it the way you normally do.
 
 ## 2. Verify
 
-Type `/verify-change` (`$verify-change` in Codex). It runs four steps, and each one commits its fixes on top:
+Type `/verify-change` (`$verify-change` in Codex). It runs these steps, and each one commits its fixes on top:
 
 1. `check-side-effects` reads the diff for security holes, changes that break code still running, slow paths and weakened checks. A small diff that touches no auth, payments, data access, config or env skips this step.
 2. `try-every-surface` runs the app and checks each screen, endpoint and command the change reaches, the way its users would.
 3. It corrects the docs and agent instructions the change made wrong.
-4. It reviews only the fixes the first three steps made.
+4. It lists each test the change removed or skipped, and restores any that nothing replaces.
+5. It reviews only the fixes the steps above made.
+6. It runs the tests the change reaches.
 
 It makes judgement calls on its own and lists each one so you can reverse it. Anything a revert can't undo (real data, outside services, secrets, auth and permissions) it leaves for you.
 
@@ -41,7 +43,7 @@ If the change added tests, `/prune-tests` with your base branch cuts the ones th
 
 ## 3. Finish
 
-`verify-change` writes what it did to `.git/verify-change.md`: what it fixed, each decision with the other options, what is still open, and what it couldn't check. Settle the open items, then land the change.
+`verify-change` writes what it did to `.git/verify-change.md`: whether the tests passed, what it fixed, each decision with the other options, what is still open, and what it couldn't check. Settle the open items, then land the change.
 
 ## Each skill on its own
 
