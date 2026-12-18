@@ -1,5 +1,11 @@
 # l0st0-skills
 
+## 1.2.0
+
+### Minor Changes
+
+- [#63](https://github.com/l0st0/skills/pull/63) [`4a227bb`](https://github.com/l0st0/skills/commit/4a227bbf2d54330f6e60b28769275ff58881857e) Thanks [@l0st0](https://github.com/l0st0)! - verify-change: it now ends by running the tests the change reaches and writes the result to its record as a `Tests:` line. It also lists every test the change removed or skipped, and each one needs a test that replaces it or a reason.
+
 ## 1.1.0
 
 ### Minor Changes
