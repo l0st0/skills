@@ -1,5 +1,5 @@
 interface:
   display_name: "Verify Change"
-  short_description: "Sweep, walk, fix stale docs and review a finished change before it lands"
+  short_description: "Sweep, walk, review and test a finished change before it lands"
 policy:
   allow_implicit_invocation: false
