@@ -1,8 +1,8 @@
 {
   "name": "l0st0-skills",
-  "version": "3.0.0",
+  "version": "0.0.1",
   "private": true,
-  "description": "A starter for your own dev flow: one setup copies short skills into your project, from spec to live, fitted to your commands and yours to change",
+  "description": "A starter for your own dev flow: one setup copies short skills into your project, from spec to live, fitted to your commands and yours to change, and a retro improves the dev flow you already have",
   "repository": {
     "type": "git",
     "url": "https://github.com/l0st0/skills"
