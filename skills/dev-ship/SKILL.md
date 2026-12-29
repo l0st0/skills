@@ -36,7 +36,7 @@ When the branch's PR reads MERGED, do step 3, then go on from step 7.
    - An older spec with tickets: `spec.sh close '<spec>'` closes it once every sub-issue is closed. When one of its own criteria failed live, comment that on it and leave it open instead. Exit 3 lists the tickets left: the `ready-for-human` ones go under Needs you, with this step to run after them, and the next command is `/dev-build #<spec>` when any other waits for none of them.
    - An older spec with a `## Parts` checklist: tick the part this PR landed (`gh issue edit --body-file`), unless a criterion of it failed live, and close the spec when none is left, else name `/dev-spec #<n>`, which plans the next part.
    - A closed spec: delete the prototype branch it names, `git push origin --delete prototype/<name>`, unless another open issue names it. When an open spec was waiting for this one (`gh issue view <n> --json blocking`), comment on it what this landing leaves for it, and name `/dev-build #<that spec>` as the next command.
-10. **Note**, only with Retro notes on in the setup. Also when the run stopped, add a `- **Landing:**` bullet to the PR's Review section (`gh pr edit --body-file`) for each thing that went wrong or stopped it needlessly: what happened, and what would have caught it.
+10. **Note**, only with Retro notes on in the setup. Also when the run stopped, add a `- **Landing:**` bullet to the PR's Review section (the body read and checked as steps 4 and 5 of [open-pr](../open-pr/SKILL.md) say, then `gh pr edit --body-file`) for each thing that went wrong or stopped it needlessly: what happened, and what would have caught it.
 
 Report, without empty blocks, a one-way door and what to do before the merge under Needs you:
 

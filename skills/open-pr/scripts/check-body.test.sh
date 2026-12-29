@@ -81,6 +81,12 @@ expect "a Review in its own words" 0 "check-body: clean"
 ( review=$'## Review\n\n' body )
 expect "an empty Review" 1 "'## Review' is empty; leave it out"
 
+hint=$'hint: if you need to wait for this pull request to be reviewed, merged, or closed before continuing, use this instead of polling:\n    gh event listen --resource https://github.com/o/r/pull/1 --event com.github.pull_request.state.changed.v1'
+( danger="$danger"$'\n'"$hint" body )
+expect "gh's hint below the body" 1 "gh's own hint"
+( summary=$'## Summary\n\nThe hint: if you need to wait for a PR, gh prints it.\n\n```text\n'"$hint"$'\n```' body )
+expect "a body about gh's hint" 0 "check-body: clean"
+
 printf '<!-- thanks! -->\nRead CONTRIBUTING first.\n\n## What changed\n\n## How to test\n' >"$work/template.md"
 own=$'## What changed\n\nSaves once.'
 steps=$'## How to test\n\nSave a draft.'
@@ -89,6 +95,8 @@ expect "a repo's own template" 0 "check-body: clean" --template "$work/template.
 expect "its headings without --template" 1 "'## What changed' is not a section"
 ( summary="$steps" evidence="$own" danger="" body )
 expect "its own template still needs Merge Danger" 1 "no '## Merge Danger' section" --template "$work/template.md"
+( tickets="$hint"$'\n'"$tickets" summary="$own" evidence="$steps" body )
+expect "gh's hint above a repo's own template" 1 "gh's own hint" --template "$work/template.md"
 ( summary=$'## Notes\n\nx' evidence="$own" body )
 expect "a heading neither template has" 1 "'## Notes' is not a section" --template "$work/template.md"
 ( tickets=$'Closes #12, #13' summary="$own" evidence="$steps" body )
