@@ -39,7 +39,8 @@ SUITE_EXIT=75 expect "a suite that fails with the lock's own code" 1 "repo: run"
 touch new.txt
 expect "a tree with changes" 2 "" "suite run"
 rm new.txt
-lockf -k "$HOME/.cache/dev-flow/whole-suite.lock" sleep 5 &
+if command -v lockf >/dev/null; then hold=(lockf -k); else hold=(flock); fi
+"${hold[@]}" "$HOME/.cache/dev-flow/whole-suite.lock" sleep 5 &
 sleep 0.5
 WHOLE_SUITE_WAIT=1 expect "another landing holds the lock" 75 "" "suite run"
 wait
