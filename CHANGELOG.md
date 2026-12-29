@@ -1,5 +1,19 @@
 # l0st0-skills
 
+## 2.0.0
+
+### Major Changes
+
+- [#66](https://github.com/l0st0/skills/pull/66) [`cfa3960`](https://github.com/l0st0/skills/commit/cfa3960af34f3f860169918b4cc2aae42b5ac042) Thanks [@l0st0](https://github.com/l0st0)! - The dev flow replaces the verify skills. `/dev-spec` settles a change as one GitHub issue, `/dev-build` builds and verifies it in one run, and `/dev-ship` takes it to a PR that is ready to merge, then checks the deploy after you merged. `commit`, `open-pr` and `merge` are the steps they share. Type `/dev-setup` once per project: it writes the commands and rules the others read, and who merges, which is you unless you say otherwise.
+  
+  Removed: `verify-change`, `check-side-effects` and `try-every-surface`. `/dev-verify` does their work.
+
+### Patch Changes
+
+- [#68](https://github.com/l0st0/skills/pull/68) [`1d9b67f`](https://github.com/l0st0/skills/commit/1d9b67f47f17cb45459356a14d9c818062cf484f) Thanks [@l0st0](https://github.com/l0st0)! - dev-build, dev-verify, dev-setup: checks may use the test or staging services the project's local testing guide allows, never production. A commit that reaches no tested code may run no tests, and the walk checks the hosts its pages called with the guide's own check, where it has one.
+
+- [#69](https://github.com/l0st0/skills/pull/69) [`f8b25d7`](https://github.com/l0st0/skills/commit/f8b25d733ddc9a9b08c65f37ff6395f723c46da3) Thanks [@l0st0](https://github.com/l0st0)! - dev-ship: `whole-suite.sh` takes its lock with `flock` where there is no `lockf`, so it runs on Linux too.
+
 ## 1.2.0
 
 ### Minor Changes
