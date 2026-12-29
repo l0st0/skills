@@ -23,15 +23,19 @@ seen=" " found=0
 # consider <kind> <branch> <tip>
 consider() {
   local kind=$1 branch=$2 tip=$3 base merged
-  [[ $seen != *" $branch "* ]] || return 0
-  # A branch that adds nothing to a base has nothing to land.
-  for base in "origin/$target" origin/HEAD; do
-    ! git merge-base --is-ancestor "$tip" "$base" 2>/dev/null || return 0
-  done
+  [[ $seen != *" $branch "* && $branch != "$target" ]] || return 0
   seen="$seen$branch "
   merged=$(gh pr list --head "$branch" --state merged --json headRefOid -q '.[].headRefOid') ||
     { echo "waiting.sh: gh can't list the merged PRs of $branch" >&2; exit 1; }
-  ! printf '%s\n' "$merged" | grep -qx "$tip" || kind=merged
+  if printf '%s\n' "$merged" | grep -qx "$tip"; then
+    # A merge commit puts the tip on the base, so this comes before the test for a branch that adds nothing.
+    kind=merged
+  else
+    # A branch that adds nothing to a base has nothing to land.
+    for base in "origin/$target" origin/HEAD; do
+      ! git merge-base --is-ancestor "$tip" "$base" 2>/dev/null || return 0
+    done
+  fi
   printf '%s\t%s\t%s\n' "$kind" "$branch" "$(holder "$branch")"
   found=1
 }

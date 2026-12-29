@@ -17,7 +17,7 @@ describe("cart", () => {
 });
 TS
 echo 'test("moves house", () => {});' >b.test.ts
-echo 'def test_x(): pass' >test_x.py
+printf 'def test_x(): pass\ndef test_y(): pass\n' >test_x.py
 echo 'test.each<{ n: number }>([{ n: 1 }])("counts %s", () => {});' >t.test.ts
 git add -A && git commit -q -m base
 
@@ -53,6 +53,10 @@ git rm -q b.test.ts
 expect "a test file deleted" 3 "removed  b.test.ts:1  moves house"
 git rm -q t.test.ts
 expect "a typed table test removed" 3 "removed  t.test.ts:1  counts %s"
+echo 'def test_x(): pass' >test_x.py
+expect "a Python test gone from its file" 3 "unread   test_x.py: 1 lines changed or removed, compare its tests by hand"
+echo 'def test_z(): pass' >>test_x.py
+expect "a Python test added to its file" 0 "no test removed or skipped"
 git rm -q test_x.py
 expect "a Python test file deleted" 3 "deleted  test_x.py"
 bash "$here/removed-tests.sh" nope >/dev/null 2>&1

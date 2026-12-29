@@ -7,7 +7,7 @@ Releases run through [Changesets](https://changesets.dev). A PR that changes wha
 ## Dev flow
 
 - **Check**: `scripts/run-tests.sh`, before each commit
-- **Changed tests**: `scripts/run-tests.sh`
-- **Whole suite**: CI, on each PR
+- **Changed tests**: `scripts/run-tests.sh`, for the whole branch too
+- **Whole suite**: CI's `check.yml`, on each PR
 - **Merge**: `/dev-ship`
 - **Deploy**: none; the release workflow opens the version PR, which a person merges

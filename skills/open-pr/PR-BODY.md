@@ -1,4 +1,4 @@
-Brief, no preamble, in the repo's `GLOSSARY.md` words, where it has one. A repo with a PR template of its own (`pull_request_template.md` in `.github/`, `docs/` or the root) keeps its headings: the ticket lines go above them, they are filled in place of Summary and Evidence, and Review and Merge Danger follow. Tick a checklist item only when it was done.
+Brief, no preamble, in the repo's `GLOSSARY.md` words, where it has one. A repo with a PR template of its own (`pull_request_template.md` in `.github/`, `docs/` or the root) keeps its headings: the ticket lines go above them, they are filled in place of Summary and Evidence, and Review and Merge Danger follow, with what couldn't be checked as a `**Not checked:**` bullet under Review. Tick a checklist item only when it was done.
 
 ```markdown
 <one Closes #N line per finished ticket, Refs #N per stopped one, then Spec: #N for an older spec with tickets>
@@ -32,7 +32,7 @@ Not checked: <what dev-verify couldn't check>
 
 ## Tickets
 
-The tickets are the spec and any other GitHub issues the commits, the record's `Tickets:` line or this session name. Write `Closes #N` for each one the branch finishes (an older spec with a `## Parts` item left to land gets `Refs #N`), `Closes <owner>/<repo>#N` for one in another repo, and `Refs #N` for one it stopped short of, so the merge closes only finished work. Then `Spec: #N` for the older spec whose sub-issues the tickets are, or the one the existing body's `Spec:` line keeps: it gets no `Closes`, since `/dev-ship` closes it. When a report (an issue a user, a colleague or a tool filed about a problem) is above the spec, add `Closes #N` for it and each duplicate confirmed, once no other spec under it is open. With no GitHub issue, leave the lines out.
+The tickets are the spec and any other GitHub issues the commits, the record's `Tickets:` line or this session name. Write `Closes #N` for each one the branch finishes (an older spec with a `## Parts` item left to land gets `Refs #N`), `Closes <owner>/<repo>#N` for one in another repo that this work was asked for by, and `Refs #N` for one it stopped short of, so the merge closes only finished work. Where the setup has Older specs on, then `Spec: #N` for the older spec whose sub-issues the tickets are, or the one the existing body's `Spec:` line keeps: it gets no `Closes`, since `/dev-ship` closes it. When a report (an issue a user, a colleague or a tool filed about a problem) is above the spec, add `Closes #N` for it and each duplicate confirmed, once no other spec under it is open, when the user said to close them or the setup's Others' issues line says unasked, else `Refs #N`. With no GitHub issue, leave the lines out.
 
 ## Review
 

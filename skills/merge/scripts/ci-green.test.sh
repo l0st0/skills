@@ -117,4 +117,9 @@ STUB_HEAD=$sha expect "wait-ci: a PR behind HEAD never counts" 4 "push first" wa
 if grep -q -- --watch "$STUB_LOG"; then echo "FAIL wait-ci: an older commit's checks are watched"; failed=1; else echo "ok   wait-ci: an older commit's checks aren't watched"; fi
 STUB_NUMBER="" expect "wait-ci: a branch without a PR" 2 "no PR" wait-ci.sh
 
+runs "$(run lint.yml 1 completed success)" >"$STUB_RUNS"
+STUB_WORKFLOWS=$(files "lint.yml=$pr" "test.yml=$pr" --) green "a workflow that didn't run is named" 0 "test.yml didn't run on abc1234"
+runs "$(run lint.yml 1 completed success)" "$(run test.yml 2 completed skipped)" >"$STUB_RUNS"
+STUB_WORKFLOWS=$(files "lint.yml=$pr" "test.yml=$pr" --) green "a workflow that was skipped is named" 0 "test.yml was skipped on abc1234"
+
 exit $failed

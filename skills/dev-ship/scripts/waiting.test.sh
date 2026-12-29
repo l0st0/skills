@@ -45,6 +45,10 @@ echo "HEAD: $(git -C "$work/tree" rev-parse HEAD)" >"$record"
 git switch -q -c fix/here && git commit -q --allow-empty -m here && echo "HEAD: $(git rev-parse HEAD)" >.git/dev-verify.md && git switch -q main
 expect "a second one no checkout holds" 0 "verified${tab}fix/here$tab-
 verified${tab}feat/tree$tab$work/tree"
+git push -q origin feat/tree:main 2>/dev/null
+STUB_MERGED=$(git -C "$work/tree" rev-parse HEAD) expect "a tip a merge commit put on the base is half landed" 0 "verified${tab}fix/here$tab-
+merged${tab}feat/tree$tab$work/tree"
+expect "a tip already on the base with no merged PR has nothing to land" 0 "verified${tab}fix/here$tab-"
 rm .git/dev-verify.md "$record"
 git worktree add -q -b docs/words "$work/docs" 2>/dev/null
 expect "a worktree with no change of its own" 3 ""

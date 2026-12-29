@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Lists the tests a change takes away: each JavaScript or TypeScript test whose title is gone or newly skipped at HEAD,
-# and each deleted test file in any other language. A test moved to another file keeps its title, so it isn't listed;
+# and in any other language each deleted test file, and each one that lost lines, which it can't read. A test moved to another file keeps its title, so it isn't listed;
 # a retitled one is.
 # Usage: removed-tests.sh <base>   (run inside the repo, with the change committed)
 # Exit 0: none. Exit 3: it lists some. Exit 2: bad usage, or a base git can't read.
@@ -74,6 +74,8 @@ def tests(ref, name):
             continue
         yield title[2], skip or call.start() < skipped_until, text.count("\n", 0, call.start()) + 1
 
+OTHER_CODE = re.compile(r"\.(py|rb|go|rs|java|kts?|swift|php|cs|fs|exs?|scala|clj|dart|c|cc|cpp|m|mm|lua|pl|r|jl|sh|bash|zsh|bats|feature)$", re.I)
+
 before, after = collections.defaultdict(list), collections.defaultdict(list)
 found = []
 for name in files("DM"):
@@ -82,6 +84,10 @@ for name in files("DM"):
             before[title].append((skip, name, line))
     elif name in files("D"):
         found.append(f"deleted  {name}")
+    elif OTHER_CODE.search(name):
+        lost = git("diff", "--numstat", "--no-renames", base, "HEAD", "--", name).split("\t")[1]
+        if lost not in ("0", "-"):
+            found.append(f"unread   {name}: {lost} lines changed or removed, compare its tests by hand")
 for name in files("AM"):
     if SCRIPT.search(name):
         for title, skip, line in tests("HEAD", name):

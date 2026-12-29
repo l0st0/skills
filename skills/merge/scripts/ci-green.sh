@@ -2,7 +2,8 @@
 # Says whether CI passed on one commit, read from GitHub Actions' own runs: `gh pr checks` also counts other apps' checks, and
 # lists only those that registered, so it can read green on a commit CI never ran on.
 # Usage: ci-green.sh <owner/repo> <full head sha> <base branch> <pr number>
-# Exit 0: the newest run of each PR workflow on the commit passed. Exit 1: one failed, was cancelled, never ran or may have
+# Prints each PR workflow that passed, was skipped or didn't run on the commit, since a branch or paths filter can leave one out.
+# Exit 0: one passed, ci.yml where there is one, and none of the others that ran failed. Exit 1: one failed, was cancelled, never ran or may have
 # tested another base, or GitHub's answer can't be read, so nothing is known. Exit 3: the repo has no workflow for PRs, on the base or on the commit.
 # Exit 5: a run is still going.
 set -uo pipefail
@@ -39,7 +40,7 @@ for try in 1 2 3 4 5 6; do
       "completed success") 
         passed+=" $file" said+="$file passed on $short: $url"$'\n'
         [[ -n $oldest && $oldest < $created ]] || oldest=$created ;;
-      "completed skipped") ;;
+      "completed skipped") said+="$file was skipped on $short: $url"$'\n' ;;
       completed*) bad=1 said+="$file ended $conclusion on $short: $url"$'\n' ;;
       *) going=1 said+="$file is $status on $short: $url"$'\n' ;;
     esac
@@ -49,10 +50,13 @@ for try in 1 2 3 4 5 6; do
   [ -z "$bad" ] && [ -n "$going$missing" ] || break
 done
 printf '%s' "$said"
+for file in $workflows; do
+  [[ $said == *"$file "* ]] || echo "$file didn't run on $short"
+done
 [ -z "$bad" ] || exit 1
 [ -z "$going" ] || exit 5
 [ -z "$missing" ] || {
-  echo "CI never ran on $short. A PR that conflicts with its base gets no run, nor does one a workflow opened or a [skip ci] commit: fix that and push, or close and reopen the PR"
+  echo "CI never ran on $short. A PR that conflicts with its base gets no run, nor does one a workflow opened or a [skip ci] commit: fix that and push, or close and reopen the PR. A paths filter that leaves out every changed file gives none either"
   exit 1
 }
 
