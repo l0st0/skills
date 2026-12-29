@@ -48,6 +48,7 @@ Keep it **quick**: a check is done once it shows its part of the spec holds. A *
    Open: <what goes wrong and for whom, file:line; "blocker" first when it blocks>
    Door: <each one-way door ([one-way-door.md](one-way-door.md)) in the diff: file:line, and what a revert can't undo>
    Escaped: <the bug that reached users, the PR that brought it in, the step that should have caught it and how>
+   Closes: <each report, duplicate or other repo's issue the user said to close, once they did>
    Not checked: <what, and why>
    ```
 
@@ -64,6 +65,6 @@ Place each Open and Door line and each thing you noticed outside the change that
 - **Others' issues**: closing a report above the spec or a duplicate of it, or opening an issue in another repo for its fault, unless an open one covers it, is asked in that round too, unless the setup's Others' issues line says unasked. Here an issue is opened only when the user picks it.
 - **Nowhere** goes what is no fault, such as a matter of taste or what the user approved in a prototype or a spec, and a side problem its one try didn't settle.
 
-Do what the user puts into this change and verify it the same way, open the issues, and end each remaining Open line with its answer: `(#<n>)`, `(left by the user)`, `(left)` for one you placed nowhere, `(ship as is)` or `(hold)`, and each Door line you asked about with the user's `(merge)` or `(hold)`. Ask again about a door these fixes added or changed.
+Do what the user puts into this change and verify it the same way, open the issues, and end each remaining Open line with its answer: `(#<n>)`, `(left by the user)`, `(left)` for one you placed nowhere, `(ship as is)` or `(hold)`, add a Closes line for each issue they said to close, and end each Door line you asked about with the user's `(merge)` or `(hold)`. Ask again about a door these fixes added or changed.
 
 Report the record's content, its decisions and the places you picked numbered together, so the user can say "change 2". Then name the next step: `/dev-ship`, or what a held blocker or door waits for.

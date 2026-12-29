@@ -71,6 +71,7 @@ fi
 if [ "$draft" = true ]; then
   gh pr ready "$url" >/dev/null 2>&1 || { echo "gh pr ready failed on PR #$number"; exit 1; }
   echo "readied draft PR #$number"
+  readied=1
 fi
 
 bash "$here/wait-checks.sh" "$url"
@@ -82,8 +83,24 @@ case $? in
   *) echo "the check watch on PR #$number was cut short: run merge.sh again" && exit 5 ;;
 esac
 # The watch reads the PR's newest commit and every app's checks, so the commit to merge is asked for by name.
-bash "$here/ci-green.sh" "$repo" "$sha" "$base" "$number"
-case $? in
+ci=$(bash "$here/ci-green.sh" "$repo" "$sha" "$base" "$number")
+code=$?
+# A workflow that skips drafts starts only now that the PR is readied, so its skipped run says nothing.
+if [ -n "${readied:-}" ] && [ $code = 0 ]; then
+  for _ in 1 2 3 4 5 6 7 8 9; do
+    [[ $ci == *" was skipped on "* ]] || break
+    sleep 10
+    ci=$(bash "$here/ci-green.sh" "$repo" "$sha" "$base" "$number")
+    code=$?
+    [ $code = 0 ] || break
+  done
+fi
+echo "$ci"
+if [ -n "${readied:-}" ] && [ $code = 0 ] && [[ $ci == *" was skipped on "* ]]; then
+  echo "PR #$number was a draft until now, and a workflow that skipped it hasn't run since: nothing merged. Run merge.sh again once it ran, or when it isn't needed"
+  exit 1
+fi
+case $code in
   0) ;;
   3) echo "PR #$number merges without CI" ;;
   5) echo "CI is still running on PR #$number: run merge.sh again" && exit 5 ;;

@@ -119,6 +119,9 @@ STUB_NUMBER="" expect "wait-ci: a branch without a PR" 2 "no PR" wait-ci.sh
 
 runs "$(run lint.yml 1 completed success)" >"$STUB_RUNS"
 STUB_WORKFLOWS=$(files "lint.yml=$pr" "test.yml=$pr" --) green "a workflow that didn't run is named" 0 "test.yml didn't run on abc1234"
+runs "$(run unit-test.yml 1 completed success)" >"$STUB_RUNS"
+STUB_WORKFLOWS=$(files "unit-test.yml=$pr" "test.yml=$pr" --) green "one whose name ends another's is named too" 0 "
+test.yml didn't run on abc1234"
 runs "$(run lint.yml 1 completed success)" "$(run test.yml 2 completed skipped)" >"$STUB_RUNS"
 STUB_WORKFLOWS=$(files "lint.yml=$pr" "test.yml=$pr" --) green "a workflow that was skipped is named" 0 "test.yml was skipped on abc1234"
 

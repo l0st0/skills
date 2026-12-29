@@ -51,7 +51,7 @@ for try in 1 2 3 4 5 6; do
 done
 printf '%s' "$said"
 for file in $workflows; do
-  [[ $said == *"$file "* ]] || echo "$file didn't run on $short"
+  [[ $'\n'$said == *$'\n'"$file "* ]] || echo "$file didn't run on $short"
 done
 [ -z "$bad" ] || exit 1
 [ -z "$going" ] || exit 5

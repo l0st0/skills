@@ -107,6 +107,15 @@ STUB_RUNS_ERROR=1 expect "runs that can't be read stop the merge" 1 "nothing mer
 never "nothing merges on a failed read" "pr merge"
 STUB_WORKFLOWS="<html>" expect "workflows that can't be read stop the merge" 1 "nothing merged" "" 7
 never "nothing merges on unreadable workflows" "pr merge"
+skips='{"path": ".github/workflows/lint.yml", "id": 1, "status": "completed", "conclusion": "success", "html_url": "https://run/1"}, {"path": ".github/workflows/test.yml", "id": 2, "status": "completed", "conclusion": "skipped", "html_url": "https://run/2"}'
+export STUB_WORKFLOWS='{"data": {"repository": {"commit": {"oid": "a"}, "head": {"entries": [{"name": "lint.yml", "object": {"text": "on: pull_request"}}, {"name": "test.yml", "object": {"text": "on: pull_request"}}]}, "base": null}}}'
+echo "{\"workflow_runs\": [$skips]}" >"$STUB_RUNS"
+STUB_PR=$(pr_line OPEN true) expect "tests that skipped the draft stop the merge" 1 "hasn't run since: nothing merged" "" 7
+never "nothing merges on a draft's skipped tests" "pr merge"
+STUB_PR=$(pr_line) expect "a skip on a PR that was no draft is only named" 0 "test.yml was skipped" "pr merge" 7
+{ echo "{\"workflow_runs\": [$skips]}"; echo "{\"workflow_runs\": [$skips, {\"path\": \".github/workflows/test.yml\", \"id\": 3, \"status\": \"completed\", \"conclusion\": \"success\", \"html_url\": \"https://run/3\"}]}"; } >"$STUB_RUNS"
+STUB_PR=$(pr_line OPEN true) expect "a readied PR waits for the tests that skipped its draft" 0 "test.yml passed" "pr merge" 7
+unset STUB_WORKFLOWS
 rm -f "$STUB_RUNS"
 STUB_PR="7${tab}OPEN${tab}false${tab}release/2.0${tab}feat/save${tab}${sha}${tab}false${tab}$url${tab}feat(save): skip unchanged writes" \
   expect "CI is asked about on the PR's own base" 0 "into release/2.0" "base=release/2.0:.github/workflows" 7
