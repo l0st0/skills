@@ -9,9 +9,9 @@ disable-model-invocation: true
 
 Settle what to build, then write it down once. The **spec** is a GitHub issue that a fresh session builds without the user or this conversation. No code changes here.
 
-1. **Look.** Take in all the user said, and find the rest yourself: the code, docs and issues it touches, the running app, {{sources: what else shows how the product is used, such as analytics, or cut this}}. Say back in a few lines what you understood, and what you found that changes it.
+1. **Look.** Take in all the user said, and find the rest yourself: the code, docs and issues it touches, the running app, {{sources: what else shows how the product is used, such as analytics, or cut this}}. For a bug, make it happen on the current code, or say that you couldn't. Then say back in a few lines what you understood, and what you found that changes it.
 2. **Decide.** Ask what changes what people see or can do, what it costs, what happens to their data, what is hard to undo, and what only the user has (a secret, an account, a text). The most consequential first, a few at a time, each with your recommended answer and why. Settle logic by example: inputs with the output each gives. Settle a screen by its sections, its copy, and its empty, error and long states. Pick everything smaller yourself. Say so when the idea is bigger than it needs to be. Done when no open answer would change what gets built.
-3. **Split** only when pieces can each be built, landed and useful alone: offer it, one spec per piece, in build order.
+3. **Split** only when pieces can each be built, landed and useful alone: offer it, one spec per piece, in build order, with `Blocked by #<n>` at the top of one that needs another landed first.
 4. **Write** the issue, leaving out a heading with nothing under it:
 
    ```markdown
@@ -19,14 +19,17 @@ Settle what to build, then write it down once. The **spec** is a GitHub issue th
    <who gets what, and why now>
 
    ## Decisions
-   - <each one the user made, and why>
+   - <each one the user made, why, and what they rejected>
    - <each one you picked, marked "pick": the build may change it for a better one>
 
    ## Starting points
    - <`path`: what a fresh session would have to search for>
 
+   ## Before landing
+   - <what only a person can do, such as an account, a mailbox or someone's consent: what, where and when>
+
    ## Done when
-   - <what a person can see or a test can prove, and how to check it>
+   - <what a person can see or a test can prove, not true today, and how and where to check it>
 
    ## Out of scope
    - <what this leaves alone>
@@ -35,6 +38,6 @@ Settle what to build, then write it down once. The **spec** is a GitHub issue th
    - <what nobody can answer yet, and what would answer it>
    ```
 
-5. **Check** it: have a fresh subagent read the draft against the code, and report only what a builder would have to guess, what the code contradicts, and what the change would break. Fix what holds up, ask the user what only they can answer, then publish with `gh issue create`, or `gh issue edit` for a spec already there. Someone else's report stays as they wrote it: the spec is a new issue that names it.
+5. **Check** it: have a fresh subagent read the draft against the code, and report only what a builder would have to guess, what the code contradicts, what the change would break, and a Done when line that nobody can check or that holds already. Fix what holds up, ask the user what only they can answer, then publish with `gh issue create`, or `gh issue edit` for a spec already there. Someone else's report stays as they wrote it: the spec is a new issue that names it.
 
 Done when the user has nothing left to correct. Give the link and your picks, and end with `/dev-build #<n>`.

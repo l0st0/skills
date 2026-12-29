@@ -19,7 +19,7 @@ argument-hint: "[--draft]"
    <dev-verify's record; without one, what you checked and what you didn't>
    ```
 
-   Claim only what was run. On an open PR, keep the Verified section it has unless you were given a newer one.
-3. **Open** it with `gh pr create --base {{base}} --title … --body-file …`, adding `--draft` when asked, or update the open one with `gh pr edit`.
+   Claim only what was run. On an open PR, keep the Verified section it has unless you were given a newer one. Read its body with `gh pr view --json body --jq .body 2>/dev/null`, since `gh` prints hints that would end up in the text.
+3. **Open** it with `gh pr create --base {{base}} --title … --body-file …`, adding `--draft` when asked, or update the open one with `gh pr edit`, its title too when that no longer covers the whole branch.
 
 Done when the open PR's head is the local HEAD. Give its link.
