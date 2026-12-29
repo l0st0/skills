@@ -2,7 +2,7 @@
   "name": "l0st0-skills",
   "version": "2.0.0",
   "private": true,
-  "description": "Take a change from an idea to a merged PR: settle it as a spec, build and verify it in one run, and land it",
+  "description": "A starter for your own dev flow: one setup copies short skills into your project, from spec to live, fitted to your commands and yours to change",
   "repository": {
     "type": "git",
     "url": "https://github.com/l0st0/skills"

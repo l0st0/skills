@@ -1,6 +1,6 @@
 {
   "name": "l0st0-skills",
-  "description": "Take a change from an idea to a merged PR: settle it as a spec, build and verify it in one run, and land it; and cut the tests that catch nothing",
+  "description": "A starter for your own dev flow: one setup copies short skills into your project, from spec to live, fitted to your commands and yours to change; and cut the tests that catch nothing",
   "version": "2.0.0",
   "author": {
     "name": "l0st0"

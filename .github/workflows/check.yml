@@ -5,22 +5,11 @@ on:
 
 jobs:
   check:
-    name: Plugin version
+    name: Versions
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Check plugin.json matches package.json
+      - name: Check plugin.json and baseline/VERSION match package.json
         run: node scripts/sync-plugin-version.mjs --check
-
-  test:
-    name: Script tests
-    # On Linux, since GitHub's macOS runners can stay queued until the job is dropped.
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Run each script's test
-        run: scripts/run-tests.sh

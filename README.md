@@ -1,57 +1,64 @@
 # skills
 
-Agent skills that take a change from an idea to a merged PR, for [Claude Code](https://code.claude.com) and GitHub.
+A starter for your own dev flow, for [Claude Code](https://code.claude.com) and GitHub. One setup copies a set of short skills into your project and fits them to it. From there they are yours: change them, and let them grow with how you work.
 
 ```text
-/dev-spec  →  /dev-build  →  /dev-ship  →  you merge  →  /dev-ship
-settle it     build, test,   PR ready,                    deploy and
-once          verify         CI green                     live check
+/dev-spec  →  /dev-build  →  /dev-ship  →  /dev-improve
+settle it     build, test,   merge and      learn from it,
+once          verify         check live     now and then
 ```
 
-You decide what to build once, in `/dev-spec`. The build and its verification then run without you, and come back with a short list of what is yours to decide.
-
-## Install
+## Start
 
 ```sh
-npx skills add l0st0/skills -g
-npx skills add mattpocock/skills -g -s grilling grill-with-docs domain-modeling prototype wizard
+npx skills add l0st0/skills -g -s dev-setup
 ```
 
-The second line installs the skills by Matt Pocock that the flow hands over to. The flow works without them, minus those steps.
+Then, in your project, type `/dev-setup`. It reads how your team works, tries your check and test commands, asks who merges, and writes the skills to `.claude/skills/` with your real commands in them. Or to `~/.claude/skills/`, if you want them for yourself alone.
 
-You need macOS, `gh` signed in, `jq` and `python3`. To check screens it also needs a browser tool such as [agent-browser](https://github.com/vercel-labs/agent-browser).
+You need `gh` signed in, and a browser tool such as [agent-browser](https://github.com/vercel-labs/agent-browser) if your project has screens to check.
 
-As a Claude Code plugin instead, where the commands start with `/l0st0-skills:`:
+As a Claude Code plugin instead, where the command is `/l0st0-skills:dev-setup`:
 
 ```text
 /plugin marketplace add l0st0/skills
 /plugin install l0st0-skills@l0st0
 ```
 
-## Set up a project
+## What you get
 
-Type `/dev-setup` once in each project. It finds the project's check, test and deploy commands, tries them, asks who merges, and writes a `## Dev flow` section into `AGENTS.md` or `CLAUDE.md`. The skills read everything project-specific from there. When your team doesn't use this flow, it can go in your own `~/.claude/CLAUDE.md` instead.
-
-By default a person merges: `/dev-ship` stops at a PR that is ready for review and changes nothing in production. Set `**Merge**: `/dev-ship`` to have it merge once CI is green and watch the deploy.
-
-## The flow
-
-| Step | Command | Ends on |
-| --- | --- | --- |
-| Spec | `/dev-spec` | one GitHub issue: goal, decisions, starting points, done when |
-| Build | `/dev-build #<n>` | the whole change on one branch with its tests, in a draft PR, verified |
-| Verify | run by the build; `/dev-verify` for a branch built another way | the running app checked, one fresh review, green CI |
-| Land | `/dev-ship` | a PR ready to merge; after the merge, the deploy watched and the live app checked |
+| Skill | What it does |
+| --- | --- |
+| `/dev-spec` | settles a change with you and writes it as one GitHub issue |
+| `/dev-build #<n>` | builds it with its tests on a branch, in a draft PR, and has it verified |
+| `/dev-verify` | runs the change, has a fresh agent review it, and records the result on the PR; the build runs it for you |
+| `/dev-ship` | gets the PR ready for a person to merge, or merges it, then checks the deploy and the live app |
+| `/dev-improve` | finds what keeps going wrong and proposes edits to your skills |
+| `commit`, `open-pr`, `merge` | the steps the others share, which work alone too |
 
 A small change needs no issue: agree it in the session, then type `/dev-build`.
 
-`commit`, `open-pr` and `merge` are the steps the flow shares, and work alone too. Install the eight together, since they use each other's files.
+## Make it yours
+
+The copies are plain Markdown, each about a page. Edit them by hand, or type `/dev-improve` after a few changes have gone through: it reads your corrections, reviews and failed runs, and proposes a few exact edits. Nothing changes without your yes.
+
+The baseline improves too. To see what is new, update the setup and run it again:
+
+```sh
+npx skills update dev-setup -g
+```
+
+`/dev-setup update` compares your copies with the new baseline and offers what they would gain. It never overwrites your edits.
+
+## prune-tests
 
 `/prune-tests` stands apart: it cuts the tests that cost CI time and catch nothing. It shows you the tally before it deletes anything, and commits nothing until you say so.
 
-## Credits
+```sh
+npx skills add l0st0/skills -g -s prune-tests
+```
 
-The checklists in `dev-verify` adapt material from Addy Osmani's [agent-skills](https://github.com/addyosmani/agent-skills); see [NOTICE.md](skills/dev-verify/checklists/NOTICE.md). `prune-tests` follows a [T3 Code PR](https://github.com/pingdotgg/t3code/pull/22557) that cut 11,000 of its 26,000 tests.
+It follows a [T3 Code PR](https://github.com/pingdotgg/t3code/pull/22557) that cut 11,000 of its 26,000 tests.
 
 ## License
 
