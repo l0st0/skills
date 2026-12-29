@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Checks the parts of a PR body other tools read, against PR-BODY.md: the ticket lines /dev-ship's work-items.sh parses,
-# the four sections in order, and the Door line /dev-ship stops on.
+# the four sections in order, and the Door line /dev-ship stops on. Also refuses the hint gh prints for agents.
 # Usage: check-body.sh <body file> [--template <file>]   (the repo's own PR template, whose headings then stand in for
 # Summary and Evidence, in any order, and whose text may sit above the first one)
 # Prints one line per finding, "<line>: <what is wrong>", and "check-body: clean" when there is none.
@@ -16,6 +16,8 @@ OPTIONAL = {"Review"}
 NAME = r"[A-Za-z0-9_.-]+"
 REF = rf"(?:(?:{NAME}/{NAME})?#[0-9]+|https://github\.com/{NAME}/{NAME}/issues/[0-9]+)"
 TICKET = re.compile(rf"(Closes|Refs|Spec:) {REF}")
+# gh prints it on stderr, so it gets into a body read from output that merges the two streams.
+HINT = "hint: if you need to wait for "
 
 def fail(message):
     print(f"check-body.sh: {message}; {USAGE}", file=sys.stderr)
@@ -47,6 +49,8 @@ current, fence = None, False
 for no, line in enumerate(text.splitlines(), 1):
     if line.lstrip().startswith(("```", "~~~")):
         fence = not fence
+    if not fence and line.startswith(HINT):
+        findings.append(f"{no}: gh's own hint, not the body's text: write the body to a file with 'gh pr view --json body -q .body >FILE'")
     heading = None if fence else re.match(r"## (.+?)\s*$", line)
     if heading:
         current = heading[1]
