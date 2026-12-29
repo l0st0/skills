@@ -11,11 +11,13 @@ cd "$root" || exit 2
 [ -z "$(git status --porcelain)" ] || { echo "whole-suite.sh: the tree has changes, so the run wouldn't test the commit that lands" >&2; exit 2; }
 lock="$HOME/.cache/dev-flow/whole-suite.lock"
 mkdir -p "$(dirname "$lock")"
-# The suite's own exit code goes through a file, since lockf's 75 for a held lock could be the suite's too.
+# The suite's own exit code goes through a file, since the 75 for a held lock could be the suite's too.
 result=$(mktemp "${TMPDIR:-/tmp}/whole-suite.XXXXXX")
 trap 'rm -f -- "$result"' EXIT
-# lockf drops the lock when the run ends, killed runs included.
-lockf -k -t "${WHOLE_SUITE_WAIT:-3600}" "$lock" bash -c 'bash -c "$2"; echo $? >"$1"' whole-suite "$result" "$1"
+# Either tool drops the lock when the run ends, killed runs included: lockf comes with macOS, flock with Linux.
+wait=${WHOLE_SUITE_WAIT:-3600}
+if command -v lockf >/dev/null; then locked=(lockf -k -t "$wait" "$lock"); else locked=(flock -E 75 -w "$wait" "$lock"); fi
+"${locked[@]}" bash -c 'bash -c "$2"; echo $? >"$1"' whole-suite "$result" "$1"
 code=$?
 suite=$(cat "$result")
 if [ "$suite" = 0 ]; then

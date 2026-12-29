@@ -16,8 +16,8 @@ jobs:
 
   test:
     name: Script tests
-    # whole-suite.sh takes its lock with lockf, which Linux lacks.
-    runs-on: macos-latest
+    # On Linux, since GitHub's macOS runners can stay queued until the job is dropped.
+    runs-on: ubuntu-latest
     steps:
       - name: Checkout
         uses: actions/checkout@v7
