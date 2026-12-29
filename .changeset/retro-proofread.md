@@ -1,5 +1,5 @@
 ---
-"l0st0-skills": minor
+"l0st0-skills": patch
 ---
 
 retro-dev-flow: it now also proofreads your skills against the project: files and commands that are gone, words that can be read two ways, rules that clash.
