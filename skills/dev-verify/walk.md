@@ -6,7 +6,7 @@ Run the change and look at it the way the people who use it will. Tests and type
 
 List the **surfaces** the diff reaches: each screen, endpoint, command or job, a screen with each width the guide names and each theme. Read the repo's local testing guide (`docs/local-testing.md`, or the `README.md` in `docs/local-testing/` and only the files it names for those surfaces), then start the app, its production build where one runs locally, seed and sign in as it says. With no guide, find these in the manifest's scripts and the README, and write down what you proved as [local-testing-guide.md](local-testing-guide.md) says.
 
-Every write goes to local data or a stand-in, so before the first one, read in the app's config where its database and outside services point. A write that would reach a shared or production system, or a page that calls a host the guide's Data section doesn't allow, stops the walk: record it as an open blocker, with what called where.
+Every write goes to local data, a stand-in, or a test or staging service the guide's Data section allows, so before the first one, read in the app's config where its database and outside services point. A write that would reach production or any other shared system, or a page that calls a host that section doesn't allow, stops the walk: record it as an open blocker, with what called where.
 
 ## Look
 
@@ -37,4 +37,4 @@ Fix, decide or leave open each finding as SKILL.md says. Its step 4 rechecks the
 
 When something about running the app cost you real time (a sign-in, a seed, a port), add it to the guide as [local-testing-guide.md](local-testing-guide.md) says, and correct an entry that proved wrong.
 
-Done when everything on the list was checked or is noted as not checked with why, the second look has reported, and every page called only allowed hosts. Stop the servers and browser sessions you started after the last recheck.
+Done when everything on the list was checked or is noted as not checked with why, the second look has reported, and every page called only allowed hosts, by the guide's check where it has one. Stop the servers and browser sessions you started after the last recheck.
