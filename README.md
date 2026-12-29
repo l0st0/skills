@@ -1,61 +1,57 @@
 # skills
 
-Agent skills for the part after the code is written. You implement a change, these skills check it and fix what they find, and then you finish it.
+Agent skills that take a change from an idea to a merged PR, for [Claude Code](https://code.claude.com) and GitHub.
 
 ```text
-implement  →  verify  →  finish
-              (these skills)
+/dev-spec  →  /dev-build  →  /dev-ship  →  you merge  →  /dev-ship
+settle it     build, test,   PR ready,                    deploy and
+once          verify         CI green                     live check
 ```
+
+You decide what to build once, in `/dev-spec`. The build and its verification then run without you, and come back with a short list of what is yours to decide.
 
 ## Install
 
-Any agent, via the [skills CLI](https://skills.sh):
-
 ```sh
 npx skills add l0st0/skills -g
+npx skills add mattpocock/skills -g -s grilling grill-with-docs domain-modeling prototype wizard
 ```
 
-Claude Code, as a plugin:
+The second line installs the skills by Matt Pocock that the flow hands over to. The flow works without them, minus those steps.
 
-```
+You need macOS, `gh` signed in, `jq` and `python3`. To check screens it also needs a browser tool such as [agent-browser](https://github.com/vercel-labs/agent-browser).
+
+As a Claude Code plugin instead, where the commands start with `/l0st0-skills:`:
+
+```text
 /plugin marketplace add l0st0/skills
 /plugin install l0st0-skills@l0st0
 ```
 
-## 1. Implement
+## Set up a project
 
-Build the change and review it the way you normally do.
+Type `/dev-setup` once in each project. It finds the project's check, test and deploy commands, tries them, asks who merges, and writes a `## Dev flow` section into `AGENTS.md` or `CLAUDE.md`. The skills read everything project-specific from there. When your team doesn't use this flow, it can go in your own `~/.claude/CLAUDE.md` instead.
 
-## 2. Verify
+By default a person merges: `/dev-ship` stops at a PR that is ready for review and changes nothing in production. Set `**Merge**: `/dev-ship`` to have it merge once CI is green and watch the deploy.
 
-Type `/verify-change` (`$verify-change` in Codex). It runs these steps, and each one commits its fixes on top:
+## The flow
 
-1. `check-side-effects` reads the diff for security holes, changes that break code still running, slow paths and weakened checks. A small diff that touches no auth, payments, data access, config or env skips this step.
-2. `try-every-surface` runs the app and checks each screen, endpoint and command the change reaches, the way its users would.
-3. It corrects the docs and agent instructions the change made wrong.
-4. It lists each test the change removed or skipped, and restores any that nothing replaces.
-5. It reviews only the fixes the steps above made.
-6. It runs the tests the change reaches.
+| Step | Command | Ends on |
+| --- | --- | --- |
+| Spec | `/dev-spec` | one GitHub issue: goal, decisions, starting points, done when |
+| Build | `/dev-build #<n>` | the whole change on one branch with its tests, in a draft PR, verified |
+| Verify | run by the build; `/dev-verify` for a branch built another way | the running app checked, one fresh review, green CI |
+| Land | `/dev-ship` | a PR ready to merge; after the merge, the deploy watched and the live app checked |
 
-It makes judgement calls on its own and lists each one so you can reverse it. Anything a revert can't undo (real data, outside services, secrets, auth and permissions) it leaves for you.
+A small change needs no issue: agree it in the session, then type `/dev-build`.
 
-If the change added tests, `/prune-tests` with your base branch cuts the ones that catch nothing.
+`commit`, `open-pr` and `merge` are the steps the flow shares, and work alone too. Install the eight together, since they use each other's files.
 
-## 3. Finish
-
-`verify-change` writes what it did to `.git/verify-change.md`: whether the tests passed, what it fixed, each decision with the other options, what is still open, and what it couldn't check. Settle the open items, then land the change.
-
-## Each skill on its own
-
-`verify-change` and `prune-tests` start only when you type them. The other two can also be called by the model or by another skill.
-
-- `/check-side-effects` compares against a commit or branch you give it, else the point where your branch left the default branch. It reports numbered fixes and changes no code until you pick some, for example "fix 1–3".
-- `/try-every-surface` checks what you name, else the branch's diff. It learns how to run the app from `docs/local-testing.md`, else `package.json` and the README. Checking screens needs a browser automation skill or MCP server.
-- `/prune-tests` prunes a package, a directory, or the tests a branch added or edited, else the whole repo. It shows you the tally before it deletes anything, and commits nothing until you say so.
+`/prune-tests` stands apart: it cuts the tests that cost CI time and catch nothing. It shows you the tally before it deletes anything, and commits nothing until you say so.
 
 ## Credits
 
-`check-side-effects` adapts material from Addy Osmani's [agent-skills](https://github.com/addyosmani/agent-skills); see [NOTICE.md](skills/check-side-effects/NOTICE.md). `prune-tests` follows a [T3 Code PR](https://github.com/pingdotgg/t3code/pull/22557) that cut 11,000 of its 26,000 tests.
+The checklists in `dev-verify` adapt material from Addy Osmani's [agent-skills](https://github.com/addyosmani/agent-skills); see [NOTICE.md](skills/dev-verify/checklists/NOTICE.md). `prune-tests` follows a [T3 Code PR](https://github.com/pingdotgg/t3code/pull/22557) that cut 11,000 of its 26,000 tests.
 
 ## License
 

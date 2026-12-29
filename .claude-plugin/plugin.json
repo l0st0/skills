@@ -1,6 +1,6 @@
 {
   "name": "l0st0-skills",
-  "description": "Verify a finished change: sweep it for side effects, run it on every surface it touches and fix what is broken, then review the fixes; and cut the tests that catch nothing",
+  "description": "Take a change from an idea to a merged PR: settle it as a spec, build and verify it in one run, and land it; and cut the tests that catch nothing",
   "version": "1.2.0",
   "author": {
     "name": "l0st0"
@@ -8,16 +8,13 @@
   "repository": "https://github.com/l0st0/skills",
   "license": "MIT",
   "keywords": [
-    "qa",
-    "acceptance",
-    "browser",
+    "workflow",
+    "spec",
     "verification",
-    "e2e",
-    "smoke-test",
-    "security",
     "code-review",
     "testing",
-    "flaky-tests",
-    "ci"
+    "pull-request",
+    "ci",
+    "flaky-tests"
   ]
 }
