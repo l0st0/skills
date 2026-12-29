@@ -9,7 +9,10 @@ disable-model-invocation: true
 
 Land the current branch. The run goes on alone and stops only where a step says so. When its PR is already merged, start at Deploy.
 
-1. **Gate.** The tree is clean, and the PR's Verified section names HEAD, or a commit that only clean merges of the base came after, with no open blocker the user hasn't accepted. A docs-only change needs no record. Otherwise stop: `/dev-verify` comes first, also after you made the changes a review on the PR asks for. Answer each of its comments.
+1. **Gate.** Each of these holds, or the run stops and names the next command.
+   - **Tree**: clean.
+   - **Review comments**: answer each open one on the PR. One that asks for a change stops the run: `/dev-build` makes it and has it verified.
+   - **Record**: the PR's Verified section names HEAD, or a commit that only clean merges of the base came after, with no open blocker the user hasn't accepted. When it falls short, `/dev-verify` comes next. A docs-only change needs no record.
 2. **Level.** When `origin/{{base}}` moved on, merge it in and push. A conflict you resolve goes through `/dev-verify` again. Wait for the checks as [merge](../merge/SKILL.md)'s Wait step says. Rerun a failure the change can't explain once; a second red stops the run.
 3. **Setup.** See that each step under the spec's Before landing is done, and that production has each secret, setting and service the change needs, looking at names and never at a secret's value. What is missing goes to the user, and the merge waits for it.
 4. **Merge.** {{who merges: keep one of these two, and fit the description above to it}}

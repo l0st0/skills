@@ -10,7 +10,15 @@ disable-model-invocation: true
 Settle what to build, then write it down once. The **spec** is a GitHub issue that a fresh session builds without the user or this conversation. No code changes here.
 
 1. **Look.** Take in all the user said, and find the rest yourself: the code, docs and issues it touches, the running app, {{sources: what else shows how the product is used, such as analytics, or cut this}}. For a bug, make it happen on the current code, or say that you couldn't. Then say back in a few lines what you understood, and what you found that changes it.
-2. **Decide.** Ask what changes what people see or can do, what it costs, what happens to their data, what is hard to undo, and what only the user has (a secret, an account, a text). The most consequential first, a few at a time, each with your recommended answer and why. Settle logic by example: inputs with the output each gives. Settle a screen by its sections, its copy, and its empty, error and long states. Pick everything smaller yourself. Say so when the idea is bigger than it needs to be. Done when no open answer would change what gets built.
+2. **Decide** what the build, which runs without the user, can't. Each question comes with your recommended answer and why.
+   - **Ask first what the change covers**, on its own, since the rest hangs on it.
+   - **Then ask what matters most**: what changes what people see or can do, what it costs, what happens to their data, what is hard to undo, and what only the user has (a secret, an account, a text). A few at a time, none hanging on another in the same round.
+   - **Pick everything smaller yourself.**
+   - **Logic** is settled by example: inputs with the output each gives.
+   - **A screen** is settled by its sections, its copy, and its empty, error and long states.
+   - **Say so** when the idea is bigger than it needs to be, or the project already does it.
+
+   Done when no open answer would change what gets built.
 3. **Split** only when pieces can each be built, landed and useful alone: offer it, one spec per piece, in build order, with `Blocked by #<n>` at the top of one that needs another landed first.
 4. **Write** the issue, leaving out a heading with nothing under it:
 

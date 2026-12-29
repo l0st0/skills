@@ -46,9 +46,10 @@ The copies are plain Markdown, each about a page. Edit them as you like. Nothing
 `/retro-dev-flow` works on the dev flow skills your project has, copied from here or written by you, whatever they are called. Type it after a few changes have gone through:
 
 1. It learns how your flow works. Your steps, names, tools and order stay.
-2. It looks back for what kept going wrong: your corrections, reviews, failed runs. Sessions are read on your machine, and only yours.
-3. It compares your skills with the baseline and the [tips](skills/dev-setup/tips.md), by meaning.
-4. It proposes at most five edits, each with its evidence and exact text. You pick, and nothing changes without your yes.
+2. It proofreads the skills: files and commands that are gone, unclear words, rules that clash.
+3. It looks back for what kept going wrong: your corrections, reviews, failed runs. Sessions are read on your machine, and only yours.
+4. It compares your skills with the baseline and the [tips](skills/dev-setup/tips.md), by meaning.
+5. It proposes at most five edits, each with its evidence and exact text. You pick, and nothing changes without your yes.
 
 For skills that are already good, it says so and changes nothing. What you turn down isn't offered again.
 

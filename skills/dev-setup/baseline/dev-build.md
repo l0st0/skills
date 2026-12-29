@@ -18,7 +18,7 @@ Take the whole change to a verified branch in one run. The user may be away: go 
    - Before each commit, `{{check: formats, lints and type-checks the whole project}}` and `{{changed tests: the tests the edits reach, or the whole suite where it is quick}}` pass. Commit each piece that works with the [commit](../commit/SKILL.md) skill, and push it.
    - Where the spec is silent or wrong, take the pick you would recommend. Only a question whose answer would throw away most of the work, or can't be undone, stops the run.
    - Keep one comment on the issue, updated as you push: the branch, what is done and what is next, what failed and why, and each pick. A run that broke off or was compacted goes on from it.
-   - Fix a small fault you notice on the way in a commit of its own. Note a bigger one for the end.
+   - Fix a small fault you notice on the way, as [dev-verify](../dev-verify/SKILL.md) defines it, in a commit of its own. Note a bigger one for the end.
 3. **Reread** the whole diff for logic the project already has, code it leaves dead, and tests that would pass with their subject broken. Account for each test it removes.
 4. **Open** a draft PR with the [open-pr](../open-pr/SKILL.md) skill and `--draft`.
 5. **Verify.** Have a fresh subagent follow [dev-verify](../dev-verify/SKILL.md) on this branch, with the spec and your picks, since whoever built it looks past their own mistakes.
