@@ -13,3 +13,14 @@ jobs:
 
       - name: Check plugin.json matches package.json
         run: node scripts/sync-plugin-version.mjs --check
+
+  test:
+    name: Script tests
+    # whole-suite.sh takes its lock with lockf, which Linux lacks.
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Run each script's test
+        run: scripts/run-tests.sh
