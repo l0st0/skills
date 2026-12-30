@@ -35,9 +35,10 @@ As a Claude Code plugin instead, where the commands are `/l0st0-skills:dev-setup
 | `/dev-build #<n>` | builds it with its tests on a branch, in a draft PR, and has it verified |
 | `/dev-verify` | runs the change, has a fresh agent review it, and records the result on the PR; the build runs it for you |
 | `/dev-ship` | gets the PR ready for a person to merge, or merges it, then checks the deploy and the live app |
+| `/dev-queue` | reads every open issue and lists what to build, decide, do by hand or close, in order |
 | `commit`, `open-pr`, `merge` | the steps the others share, which work alone too |
 
-A small change needs no issue: agree it in the session, then type `/dev-build`.
+A small change needs no issue: agree it in the session, then type `/dev-build`. A fault found on the way is fixed, filed or dropped by one rule, so you are asked only about what blocks the change, can't be undone, or touches permissions, secrets or stored data.
 
 The copies are plain Markdown, each about a page. Edit them as you like. Nothing here updates them.
 

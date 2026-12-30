@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # /dev-setup
 
-[baseline/](baseline/) holds seven short skills: `dev-spec`, `dev-build`, `dev-verify`, `dev-ship`, `commit`, `open-pr` and `merge` take a change from an idea to live. This skill copies them out and fits them. From then on the copies belong to the user.
+[baseline/](baseline/) holds eight short skills: `dev-spec`, `dev-build`, `dev-verify`, `dev-ship`, `commit`, `open-pr` and `merge` take a change from an idea to live, and `dev-queue` sorts the open issues into what to do next. This skill copies them out and fits them. From then on the copies belong to the user.
 
 A project that already has skills for this, from here or its own, keeps them: name `/retro-dev-flow`, which improves them, and go on only for the steps it has no skill for, or when the user wants to start over.
 
