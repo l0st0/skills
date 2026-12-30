@@ -13,7 +13,7 @@ The user may be away: go on without them, and keep what is theirs to decide for 
 
 The project's commands are in the **Dev flow** section of its agent instructions.
 
-1. **Branch.** Go on with the branch that already holds this work, else cut one from the freshly fetched base. When this checkout holds other work or another branch, leave it alone: `git worktree add` one from that base, ready it, and move the session there (`EnterWorktree` with its `path`).
+1. **Branch.** Go on with the branch that already holds this work, else cut one from the freshly fetched base. When this checkout holds other work or another branch, leave it alone: `git worktree add` one from that base, ready it, and move the session there (`EnterWorktree` with its `path`, after `ExitWorktree` with `keep` when it sits in another).
 2. **Build** a tracer bullet first: the main path, from its data to what the user sees, run before you widen it. Know where the env files point before that run. A bug starts with a red test.
    Commit each piece that works, once Check passes, and push it. After the first push, call the Skill tool with `open-pr` for a draft, and keep its body true as you go: a run that broke off goes on from it.
    Where the spec is silent, take the pick you would recommend and note it in the PR. Stop only for a one-way door, or a question whose wrong answer throws away most of the work.

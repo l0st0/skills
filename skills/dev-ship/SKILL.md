@@ -13,7 +13,7 @@ Typing this is the user's yes to every step, so go on alone. **Stop and ask** on
 - an open blocker, or an Open line ending `(ask)`;
 - a step only a person can do (a secret, a payment, a console), for which the `wizard` skill, where installed, writes a script.
 
-1. **Gate.** Go to the checkout that holds the PR's branch, or make a worktree for it. Its tree is clean and the PR's Verified section names HEAD, or a commit that only clean merges of the base came after. Else the next command is `/dev-verify`, as it is for a PR someone else opened, whatever its body says.
+1. **Gate.** Move the session to the checkout that holds the PR's branch, or to a worktree made for it (`EnterWorktree` with its `path`, after `ExitWorktree` with `keep` when it sits in another). Its tree is clean and the PR's Verified section names HEAD, or a commit that only clean merges of the base came after. Else the next command is `/dev-verify`. On a PR someone else opened, ask whether that section is from the user's own run.
 2. **Level** with the base. A conflict you resolve is verified again.
 3. **Prepare.** Do what stands under Before landing, and see that production has each secret and setting the change needs, by name and never by value.
 4. **Merge** as the project's **Dev flow** section says, once Suite passed on HEAD. Rerun a failure the change can't explain once.
