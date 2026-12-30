@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 The skills belong to the people who use them, and so does the flow: its steps, names, tools and order stay. Find the few edits that flow would gain from, and make the ones the user picks. For skills that are already good, "nothing to improve" is the right answer. When `$ARGUMENTS` names something to improve, every step looks for that alone.
 
-1. **Read** the skills that take a change from idea to live here, whatever they are called: planning, building, verifying, committing, PRs, merging, landing. Look in the project's skills folders and in `~/.claude/skills/`, follow links to the real files, and read what the skills point to. Find too:
+1. **Read** the skills that take a change from idea to live here, whatever they are called: planning, building, verifying, committing, PRs, merging, landing, sorting issues. Look in the project's skills folders and in `~/.claude/skills/`, follow links to the real files, and read what the skills point to. Find too:
    - the project's own rules on when a skill may change, such as how often a mistake must come back first: they hold here;
    - any other retro it has, whose subject stays with that one;
    - the **notes** of the last run, `dev-flow-retro.md` next to the folder the skills really live in. Copies from version 3.0.0 have `baseline` in their frontmatter instead.
@@ -22,11 +22,11 @@ The skills belong to the people who use them, and so does the flow: its steps, n
 
    Look each name up, and read what a command does rather than run it. A line you would only have put differently is no fault. Done when each name the skills use was looked up.
 3. **Look back** since the last run, or two weeks, or as far as `$ARGUMENTS` says.
-   - Sessions of this project and its worktrees, for what the user corrected, repeated or undid: `~/.claude/projects/<the project's path with dashes>*/*.jsonl`. Search for the user's messages, since whole files are too long to read.
+   - Sessions of this project and its worktrees, for what the user corrected, repeated or undid, and what they picked each time a skill asked: `~/.claude/projects/<the project's path with dashes>*/*.jsonl`. Search for the user's messages, since whole files are too long to read.
    - Merged PRs: review comments, what verifying found, fixes pushed after a review, and later PRs that fixed or reverted them.
    - Failed CI runs and deploys.
 
-   Group what you find by the mistake underneath. A **finding** is a mistake that came up twice, or once at real cost, such as a bug that reached users, or a rule that never helped or that the user keeps overriding. Done when each source was searched, or is named as out of reach.
+   Group what you find by the mistake underneath. A **finding** is a mistake that came up twice, or once at real cost, such as a bug that reached users, or a rule that never helped or that the user keeps overriding. So is a question whose recommended answer they mostly overrule, or always take: the skill can decide it their way and say so in its report. One that asks leave for something hard to undo, public or paid stays a question, however often the answer is yes. Done when each source was searched, or is named as out of reach.
 4. **Compare** the skills with the [baseline](../dev-setup/baseline/) and the [tips](../dev-setup/tips.md). How much of them depends on the version in the notes:
    - none: all of it;
    - the one in [VERSION](../dev-setup/baseline/VERSION): only what the notes left for later;
