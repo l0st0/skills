@@ -20,9 +20,9 @@ jobs:
 
       # Installs Vite+, which brings Node from .node-version and pnpm from packageManager.
       - name: Setup Vite+
-        uses: voidzero-dev/setup-vp@68f39c78aaf39be468cabd2afb09c162574c84af # v1.21.2
+        uses: voidzero-dev/setup-vp@4cbb64a53e7dfdd97c7d96a8ba859a70b38ed060 # v1.23.3
         with:
-          version: 1.3.0
+          version: 1.12.0
           cache: true
           run-install: |
             args: [--frozen-lockfile]
