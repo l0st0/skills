@@ -1,5 +1,17 @@
 # l0st0-skills
 
+## 0.1.0
+
+### Minor Changes
+
+- [#78](https://github.com/l0st0/skills/pull/78) [`70c3b6b`](https://github.com/l0st0/skills/commit/70c3b6b6ff615828ce5d3284b1ab0a9d0bb1a945) Thanks [@l0st0](https://github.com/l0st0)! - dev-queue is new in the baseline: it reads every open issue and lists what to build, what to decide, what only you can do, and what to close. Small faults are combined, and dev-build takes several issues at once.
+
+- [#78](https://github.com/l0st0/skills/pull/78) [`70c3b6b`](https://github.com/l0st0/skills/commit/70c3b6b6ff615828ce5d3284b1ab0a9d0bb1a945) Thanks [@l0st0](https://github.com/l0st0)! - dev-verify: it decides by one rule whether each fault it finds is fixed, filed as an issue or dropped, and dev-build and dev-ship follow it. You are asked only about what blocks the change, can't be undone, or touches permissions, secrets or stored data.
+
+- [#78](https://github.com/l0st0/skills/pull/78) [`70c3b6b`](https://github.com/l0st0/skills/commit/70c3b6b6ff615828ce5d3284b1ab0a9d0bb1a945) Thanks [@l0st0](https://github.com/l0st0)! - retro-dev-flow: it also looks at what you picked each time a skill asked you something. A question whose recommendation you mostly overrule, or always take, is one the skill can decide by itself.
+
+- [#78](https://github.com/l0st0/skills/pull/78) [`70c3b6b`](https://github.com/l0st0/skills/commit/70c3b6b6ff615828ce5d3284b1ab0a9d0bb1a945) Thanks [@l0st0](https://github.com/l0st0)! - tips: a new one for skills with their own scripts, whose `allowed-tools` rule lets other shell commands run when a wildcard stands before the script's name.
+
 ## 0.0.2
 
 ### Patch Changes
