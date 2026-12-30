@@ -13,12 +13,12 @@ Typing this is the user's yes to every step, so go on alone. **Stop and ask** on
 - an open blocker, or an Open line ending `(ask)`;
 - a step only a person can do (a secret, a payment, a console), for which the `wizard` skill, where installed, writes a script.
 
-1. **Gate.** Move the session to the checkout that holds the PR's branch, or to a worktree made for it (`EnterWorktree` with its `path`, after `ExitWorktree` with `keep` when it sits in another). Its tree is clean and the PR's Verified section names HEAD, or a commit that only clean merges of the base came after. Else the next command is `/dev-verify`. On a PR someone else opened, ask whether that section is from the user's own run.
-2. **Level** with the base. A conflict you resolve is verified again.
-3. **Prepare.** Do what stands under Before landing, and see that production has each secret and setting the change needs, by name and never by value.
+1. **Gate.** A PR that is already merged goes on at step 5. Else move the session to the checkout that holds the PR's branch, or to a worktree made for it (`EnterWorktree` with its `path`, after `ExitWorktree` with `keep` when it sits in another). Commit a dirty tree through `open-pr`. Unless the PR's Verified section names HEAD, or a commit that only clean merges of the base came after, call the Skill tool with `dev-verify`. On a PR someone else opened, ask whether that section is from the user's own run.
+2. **Level** with the base. After a conflict you resolved, call `dev-verify` again.
+3. **Prepare.** See that each step under Before landing is done, and that production has each secret and setting the change needs, by name and never by value.
 4. **Merge** as the project's **Dev flow** section says, once Suite passed on HEAD. Rerun a failure the change can't explain once.
 5. **Watch the deploy** to its end.
-6. **Check live**, reading only: the app answers, and what only the live app can show holds. The old version can answer for a minute, so look twice before calling it a failure. A real one reopens the issue with the evidence.
+6. **Check live**, reading only: the app answers, no new kind of error came with the deploy, and what only the live app can show holds. The old version can answer for a minute, so look twice before calling it a failure. A real one reopens the issue with the evidence. When it keeps people from using the app, revert it through a PR first; where a migration already changed data, tell the user at once instead.
 7. **Tidy.** Close what the PR finished, delete its branches and worktree, and return to an up-to-date base. File what the landing itself showed.
 
 Done when the live app runs the change, and each Done when line only it can show has held, failed or is named as not seen. Report that first, then what the user has to do. A run that stopped says why and names the next command.

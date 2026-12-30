@@ -26,5 +26,6 @@ disable-model-invocation: true
 
 4. **Read [tips.md](tips.md)**, and add each tip whose Applies when holds here to the line or doc it belongs to.
 5. **Offer** each check the project lacks (lint, types, CI on PRs), since a check beats a rule in prose. Add it on a yes.
+6. **Land** the section on the base branch, on the user's yes: `/dev-build` cuts its branches from there.
 
-Done when a fresh subagent, given only the section, can say how to check, run and land a change here.
+Done when it is there, and a fresh subagent, given only the section, can say how to check, run and land a change here.

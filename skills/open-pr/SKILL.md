@@ -5,7 +5,7 @@ description: Commit, push, and open or update the branch's PR. Use when asked to
 
 # /open-pr
 
-1. Commit what belongs to the change in Conventional Commits, each sound on its own, and push. On a protected branch, cut a new one first. Leave out, and name, a file the change didn't cause or that may hold a secret.
+1. Commit what belongs to the change in Conventional Commits, each sound on its own, and push. On a protected branch, cut a new one first. Leave out, and name, a change this branch's work didn't make and a file that may hold a secret.
 2. Write the body in the project's `GLOSSARY.md` words, brief, and keep a Verified section that is there:
 
    ```markdown
@@ -22,7 +22,7 @@ description: Commit, push, and open or update the branch's PR. Use when asked to
    <who is hurt if this is wrong>
    ```
 
-   `Closes` is for work that is finished, `Refs` for the rest. Close the report a finished spec sits under too, since GitHub doesn't.
+   `Closes` is for work that is finished, `Refs` for the rest. The report a finished spec sits under gets a `Closes` line too, since GitHub leaves it open.
 3. The title is one Conventional Commits line for the whole branch, since a squash makes it the commit.
 
 Done when the branch is level with its upstream and an open PR covers it.
