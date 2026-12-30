@@ -4,7 +4,7 @@
     "name": "l0st0"
   },
   "metadata": {
-    "description": "A starter for your own dev flow: one setup copies short skills into your project, from spec to live, fitted to your commands and yours to change, and a retro improves the dev flow you already have"
+    "description": "A short dev flow for Claude Code and GitHub: skills that take a change from idea to live in any project, and one setup that writes down what is particular to yours"
   },
   "plugins": [
     {

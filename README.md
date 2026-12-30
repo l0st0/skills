@@ -1,64 +1,49 @@
 # skills
 
-A starter for your own dev flow, for [Claude Code](https://code.claude.com) and GitHub. One setup copies a set of short skills into your project and fits them to it. From there they are yours. Already have your own? Keep them, and let the retro find what they could gain.
+A short dev flow for [Claude Code](https://code.claude.com) and GitHub. The skills hold the steps and are the same everywhere. What is particular to your project stands in one section of its `AGENTS.md`.
 
 ```text
-/dev-spec  →  /dev-build  →  /dev-ship  →  /retro-dev-flow
-settle it     build, test,   merge and      learn from it,
-once          verify         check live     now and then
+/dev-spec   →   /dev-build   →   /dev-ship
+settle it       build, test      merge and
+once            and verify       check live
 ```
 
 ## Start
 
 ```sh
-npx skills add l0st0/skills -g -s dev-setup retro-dev-flow
+npx skills add l0st0/skills -g -s dev-setup dev-spec dev-build dev-verify dev-ship dev-queue open-pr
 ```
 
-**No dev flow yet?** In your project, type `/dev-setup`. It reads how your team works, tries your check and test commands, asks who merges, and writes the skills to `.claude/skills/` with your real commands in them. Or to `~/.claude/skills/`, if you want them for yourself alone.
+Then type `/dev-setup` once in each project. It reads how your team works, tries your commands, asks what it couldn't settle, and writes a `## Dev flow` section: how to check, run, merge and deploy here, a line each. Edit it as you like. The skills themselves you leave alone, so `npx skills update -g` keeps them current.
 
-You need `gh` signed in, and a browser tool such as [agent-browser](https://github.com/vercel-labs/agent-browser) if your project has screens to check.
+You need `gh` signed in, and a browser tool such as [agent-browser](https://github.com/vercel-labs/agent-browser) if your project has screens to check. Three skills of [Matt Pocock's](https://github.com/mattpocock/skills), whose short style these follow, fit in where they are installed:
 
-**Have your own skills already?** Type `/retro-dev-flow`, and see [below](#improve-what-you-have).
+```sh
+npx skills add mattpocock/skills -g -s grilling prototype wizard
+```
 
-As a Claude Code plugin instead, where the commands are `/l0st0-skills:dev-setup` and `/l0st0-skills:retro-dev-flow`:
+As a Claude Code plugin instead, where the commands start with `/l0st0-skills:`:
 
 ```text
 /plugin marketplace add l0st0/skills
 /plugin install l0st0-skills@l0st0
 ```
 
-## What /dev-setup gives you
+## The skills
 
 | Skill | What it does |
 | --- | --- |
 | `/dev-spec` | settles a change with you and writes it as one GitHub issue |
-| `/dev-build #<n>` | builds it with its tests on a branch, in a draft PR, and has it verified |
-| `/dev-verify` | runs the change, has a fresh agent review it, and records the result on the PR; the build runs it for you |
-| `/dev-ship` | gets the PR ready for a person to merge, or merges it, then checks the deploy and the live app |
+| `/dev-build #<n>` | builds it with its tests, in a draft PR, and has it verified |
+| `/dev-verify` | has one fresh agent read the change and another use the app, and records the result on the PR; the build runs it for you |
+| `/dev-ship` | merges the PR as your project does it, watches the deploy and checks the live app |
 | `/dev-queue` | reads every open issue and lists what to build, decide, do by hand or close, in order |
-| `commit`, `open-pr`, `merge` | the steps the others share, which work alone too |
+| `/dev-run` | early: builds and lands every issue labelled `ready`, on one yes |
+| `open-pr` | commits, pushes, and writes the PR; the others use it |
 
-A small change needs no issue: agree it in the session, then type `/dev-build`. A fault found on the way is fixed, filed or dropped by one rule, so you are asked only about what blocks the change, can't be undone, or touches permissions, secrets or stored data.
+A small change needs no issue: agree it in the session, then type `/dev-build`. You are asked only about what can't be undone, what blocks the change, and what only you have.
 
-The copies are plain Markdown, each about a page. Edit them as you like. Nothing here updates them.
-
-## Improve what you have
-
-`/retro-dev-flow` works on the dev flow skills your project has, copied from here or written by you, whatever they are called. Type it after a few changes have gone through:
-
-1. It learns how your flow works. Your steps, names, tools and order stay.
-2. It proofreads the skills: files and commands that are gone, unclear words, rules that clash.
-3. It looks back for what kept going wrong: your corrections, reviews, failed runs. Sessions are read on your machine, and only yours.
-4. It compares your skills with the baseline and the [tips](skills/dev-setup/tips.md), by meaning.
-5. It proposes at most five edits, each with its evidence and exact text. You pick, and nothing changes without your yes.
-
-For skills that are already good, it says so and changes nothing. What you turn down isn't offered again.
-
-The baseline and the tips improve too. To compare with the newest:
-
-```sh
-npx skills update dev-setup retro-dev-flow -g
-```
+Where your team has rules of its own, put them in the docs your Standards line names, or better, in a check. The skills read the first, and can't get past the second.
 
 ## prune-tests
 
