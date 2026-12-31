@@ -1,6 +1,6 @@
 {
   "name": "l0st0-skills",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "private": true,
   "description": "A short dev flow for Claude Code and GitHub: skills that take a change from idea to live in any project, and one setup that writes down what is particular to yours",
   "repository": {

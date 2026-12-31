@@ -1,5 +1,22 @@
 # l0st0-skills
 
+## 0.0.3
+
+### Patch Changes
+
+- [#89](https://github.com/l0st0/dev-skills/pull/89) [`f584d4e`](https://github.com/l0st0/dev-skills/commit/f584d4ed3b87aea81e760492ead7ffc52a3ccdef) Thanks [@l0st0](https://github.com/l0st0)! - The dev flow now fits projects where a merge doesn't go straight to production, or where someone else merges. A `docs/dev-flow.md` you already have keeps working.
+  
+  - `/dev-setup` works in a fresh worktree, reads what GitHub really enforces, and corrects docs that contradict the flow. It writes two new lines: Ask first, and Release for projects that release separately. A new agent then walks one change through the skills to find what is still missing.
+  - `/dev-ship` stops when someone else merges and goes on once they have. It never deletes a protected or long-lived branch, and outside production it may do what the Live line allows.
+  - `/dev-build` also stops for what your project says to ask first.
+  - `open-pr` can open a release PR, and `/dev-queue` knows issues that wait for a release.
+  - `/dev-setup` and `/dev-retro` offer to send feedback about a skill here. You see the exact text first, and it leaves out your project's details.
+  - The `ready` label is gone: `/dev-spec` no longer sets it and `/dev-queue` no longer needs it.
+
+- [#87](https://github.com/l0st0/dev-skills/pull/87) [`62a7118`](https://github.com/l0st0/dev-skills/commit/62a7118e0207e4f0e7a63d30916c9dca57bd4b65) Thanks [@l0st0](https://github.com/l0st0)! - The repo is now `l0st0/dev-skills`. Existing installs go on updating from the old address, and the plugin keeps its name, `l0st0-skills`.
+
+- [#87](https://github.com/l0st0/dev-skills/pull/87) [`62a7118`](https://github.com/l0st0/dev-skills/commit/62a7118e0207e4f0e7a63d30916c9dca57bd4b65) Thanks [@l0st0](https://github.com/l0st0)! - dev-spec: a spec that points to a prototype names its pushed branch and says what to match in it.
+
 ## 0.0.2
 
 ### Patch Changes
