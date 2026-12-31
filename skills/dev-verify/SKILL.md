@@ -18,21 +18,21 @@ Work in the checkout that holds the branch, at its head. Two fresh subagents che
   - where the diff touches them, how auth or outside input can be abused, what a migration or API change breaks while old and new run together, and what happens at full size.
 - **The runner** uses the change the way its users do, as the project's Run line says and never against production: each screen it reaches, with real-looking data, at phone and desktop width, its menus open, by keyboard, in its empty, error and long states; each endpoint or command with good, empty and invalid input. It returns pictures or output. Skip it when nothing runs differently, and both when only docs changed.
 
-**Settle each finding** against the code, by the first that fits:
+**Once both have reported, settle each finding** against the code, by the first that fits:
 
 - **Ask** when the spec doesn't settle it and the fix is a one-way door, or changes who may do what, data already stored or how the product is meant to work. Its Open line ends `(ask)` until the user answers. An older fault like that gets an issue instead.
 - **Fix** it when you can say what right looks like and prove it. That includes an older fault, in a commit of its own.
 - **File** an issue for an older fault that needs a design or a spec.
-- **Drop** what few would meet and hardly hurts. Losing data, leaking it or costing money is never that.
+- **Drop** what few would meet and hardly hurts, with a line in the record saying why. Losing data, leaking it or costing money is never that.
 
-When the fixes change behaviour, a fresh reader checks them once and the runner what they reach. Then push and wait until Suite passes on HEAD.
+When the fixes change behaviour, a fresh reader checks them once and the runner what they reach. What you fix after that goes under Not checked, as seen only by you. Then push and wait until Suite passes on HEAD.
 
 **Record** it in the PR body, in place of an older record, keeping the user's answers and each Open line that still holds:
 
 ```markdown
 ## Verified
 At `<sha>`: <what was run and seen, and the test result; or "docs only">
-- **Fixed / Pick / Open:** <one line each; "blocker" first for what would lose data, leak it or break what people use>
+- **Fixed / Pick / Open / Dropped:** <one line each; "blocker" first for what would lose data, leak it or break what people use>
 - **One-way door:** <what a revert wouldn't bring back once live>
 - **Not checked:** <what, and why>
 ```
