@@ -1,6 +1,6 @@
 # Tips
 
-What goes wrong in some projects and not in others. A tip is for a project only when its **Applies when** holds there, checked in the project itself. Then its **Do** goes into the step it names, in that skill's words and with the project's own commands. The rest of the list stays here.
+What goes wrong in some projects and not in others. A tip is for a project only when its **Applies when** holds there, checked in the project itself. Then its **Do** goes into the `docs/dev-flow.md` line or the doc it belongs to, with the project's own commands. **Used in** says which step it helps.
 
 ## Only CI scans for secrets
 
@@ -43,10 +43,3 @@ What goes wrong in some projects and not in others. A tip is for a project only 
 - **Goes wrong:** where the deploy tool creates resources by itself, a binding that lost its ID gets a new, empty one, and the deploy still succeeds.
 - **Do:** check that each binding in the built config, not only in the source, names its existing resource. An adapter can add one nobody wrote.
 - **Used in:** verify, the review; ship, before the merge.
-
-## A skill's permission has a wildcard before the script
-
-- **Applies when:** a skill's `allowed-tools` has a `Bash` rule with a `*` before the end, such as `Bash(*/scripts/merge.sh *)` or `Bash(bash */scripts/*)`.
-- **Goes wrong:** the `*` matches any text, so `sh -c '<anything>' x/scripts/merge.sh 1` matches the first rule and, outside auto mode, runs without a question until the user's next message.
-- **Do:** start the rule with the script's own path, `Bash("${CLAUDE_SKILL_DIR}/scripts/merge.sh" *)`. Claude Code fills the variable in, in the rule and in the skill's text. Write the command in the text exactly as in the rule, quotes included, or it doesn't match.
-- **Used in:** any skill that runs its own scripts.

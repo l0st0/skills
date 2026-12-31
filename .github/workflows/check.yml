@@ -11,5 +11,5 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
-      - name: Check plugin.json and baseline/VERSION match package.json
+      - name: Check plugin.json matches package.json
         run: node scripts/sync-plugin-version.mjs --check
