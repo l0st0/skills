@@ -18,7 +18,7 @@ Work in the checkout that holds the branch, at its head. Two fresh subagents che
   - where the diff touches them, how auth or outside input can be abused, what a migration or API change breaks while old and new run together, and what happens at full size.
 - **The runner** uses the change the way its users do, as the project's Run line says and never against production: each screen it reaches, with real-looking data, at phone and desktop width, its menus open, by keyboard, in its empty, error and long states; each endpoint or command with good, empty and invalid input. It returns pictures or output. Skip it when nothing runs differently, and both when only docs changed.
 
-**Once both have reported, settle each finding** against the code, by the first that fits:
+Leave the branch as it is until both have reported: a fix made meanwhile changes the app under the runner. **Then settle each finding** against the code, by the first that fits:
 
 - **Ask** when the spec doesn't settle it and the fix is a one-way door, or changes who may do what, data already stored or how the product is meant to work. Its Open line ends `(ask)` until the user answers. An older fault like that gets an issue instead.
 - **Fix** it when you can say what right looks like and prove it. That includes an older fault, in a commit of its own.

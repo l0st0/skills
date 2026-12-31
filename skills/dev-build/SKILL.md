@@ -19,7 +19,7 @@ The user may be away: go on without them, and keep what is theirs to decide for 
    Where the spec is silent, take the pick you would recommend and note it in the PR. Fix a small edge case or fault you meet on the way, an older one too. An older one becomes an issue when it needs a design, or its fix changes who may do what, data already stored or how the product is meant to work. One like that which this change brought goes in the PR ending `(ask)`. Stop only for what `docs/dev-flow.md` says to ask first, a step that would touch production, or a question whose wrong answer throws away most of the work.
 
    Done when every Decision, Edge case and Done when line holds, or the PR says what stops it.
-3. **Reread** the whole diff for logic the project already has, code it leaves dead, tests it removed, and tests that would stay green with their subject broken.
+3. **Reread** the whole diff for logic the project already has, code it leaves dead, tests it removed, and tests that would stay green with their subject broken. Then search the project's docs for the names, paths, commands and numbers it changed, and correct each line it made untrue.
 4. **Verify.** Call the Skill tool with `dev-verify`.
 
 Done when the PR's Verified section names HEAD. Report what now works, your picks and what is open. Ask in one round about each `(ask)` line, blocker and one-way door the spec doesn't approve, with your recommendation, and write the answers in the PR. End with `/dev-ship`.
