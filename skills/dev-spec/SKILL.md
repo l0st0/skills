@@ -39,4 +39,4 @@ The **spec** is one GitHub issue that a fresh session builds without this conver
 4. **Check.** A fresh subagent, told that the author missed something, reads the draft against the code and reports what a builder would have to guess, which edge case has no answer, what the code contradicts, what would break, and what can't be checked. Fix what holds up, and publish.
 5. **Hand over** the issue's link and your picks, and ask what to correct.
 
-Done when the user has nothing to correct and no open question changes what gets built. Then label the issue `ready`, creating the label where it is missing, and end with `/dev-build #<n>`.
+Done when the user has nothing to correct and no open question changes what gets built. End with `/dev-build #<n>`.
