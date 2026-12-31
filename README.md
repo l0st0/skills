@@ -31,7 +31,7 @@ When you need them:
 | Skill | What it does |
 | --- | --- |
 | `/dev-queue` | sorts your open issues into what to build, decide, do yourself or close |
-| `/dev-retro` | finds what went wrong in finished work and proposes how to prevent it |
+| `/dev-retro` | finds what went wrong or took too long in finished work and proposes how to fix it |
 | `/dev-verify` | checks a branch you built another way |
 | `/open-pr` | commits, pushes and writes the PR |
 | `/prune-tests` | finds tests that catch nothing and removes them, after you've seen the list |

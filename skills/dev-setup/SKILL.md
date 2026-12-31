@@ -27,7 +27,7 @@ The `dev-*` skills hold the steps. `docs/dev-flow.md` tells them how things are 
    - **Live**: <the URL a merge to the base reaches, how to sign in, where its errors show, and what may be done there beyond reading when it isn't production>
    - **Release**: <only when a merge to the base doesn't reach production: from which branch to which, who, how, what to check at which URL, and when issues close, since `Closes` fires only on a merge into the default branch>
    - **Issues**: <labels no skill takes>
-   - **Models**: <what `dev-verify`'s two subagents run on, when not the strongest>
+   - **Models**: <what `dev-verify`'s reader and runner run on, when not the strongest>
    - **Findings**: <where `/dev-retro` puts what is true beyond this project; and what is about a skill, when not on `l0st0/dev-skills`>
    ```
 
