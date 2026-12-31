@@ -1,4 +1,4 @@
-# skills
+# dev-skills
 
 [Claude Code](https://code.claude.com) skills that take a change from idea to live, in any project on GitHub.
 
@@ -11,7 +11,7 @@ plan it         build and        merge it and
 ## Install
 
 ```sh
-npx skills add l0st0/skills -g -s '*'
+npx skills add l0st0/dev-skills -g -s '*'
 ```
 
 You need [`gh`](https://cli.github.com) signed in. If your project has screens, install a browser tool too, such as [agent-browser](https://github.com/vercel-labs/agent-browser).
@@ -39,7 +39,8 @@ When you need them:
 ## Good to know
 
 - To update, run `npx skills update -g`.
-- To install as a plugin instead, type `/plugin marketplace add l0st0/skills`, then `/plugin install l0st0-skills@l0st0`. The commands then start with `/l0st0-skills:`.
+- To install as a plugin instead, type `/plugin marketplace add l0st0/dev-skills`, then `/plugin install l0st0-skills@l0st0`. The commands then start with `/l0st0-skills:`.
+- Something didn't fit your project? [Open an issue](https://github.com/l0st0/dev-skills/issues), without names, code or URLs from a private project.
 - `grilling`, `prototype` and `wizard` from [Matt Pocock's skills](https://github.com/mattpocock/skills) fit in where they are installed. These skills follow their short style.
 
 ## License
