@@ -43,3 +43,10 @@ What goes wrong in some projects and not in others. A tip is for a project only 
 - **Goes wrong:** where the deploy tool creates resources by itself, a binding that lost its ID gets a new, empty one, and the deploy still succeeds.
 - **Do:** check that each binding in the built config, not only in the source, names its existing resource. An adapter can add one nobody wrote.
 - **Used in:** verify, the review; ship, before the merge.
+
+## Scripts drive the app
+
+- **Applies when:** agents check the app through scripts that drive a browser, a simulator or a terminal.
+- **Goes wrong:** each step ends in a fixed sleep, and a loop over widths, themes or states starts before its script has worked once. Most of the check is then waiting, and a loop with a mistake in it runs twice.
+- **Do:** name in the local testing guide what shows that a slow screen is ready, such as a text or an element, and have checks wait for that. Run one combination first, and the rest once its output is right.
+- **Used in:** verify, running the app.

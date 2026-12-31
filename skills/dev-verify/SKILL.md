@@ -6,7 +6,7 @@ argument-hint: "[PR or branch, defaults to the current one]"
 
 # /dev-verify
 
-Work in the checkout that holds the branch, at its head. Two fresh subagents check the change, side by side, and change nothing. Suite, Run, Standards and Models are lines of the project's `docs/dev-flow.md`, or come from its agent instructions, manifest and CI; without a Models line, both run on the strongest model you can start. With no PR yet, call the Skill tool with `open-pr` for a draft.
+Work in the checkout that holds the branch, at its head. Fresh subagents, a reader and at least one runner, check the change side by side and change nothing. Suite, Run, Standards and Models are lines of the project's `docs/dev-flow.md`, or come from its agent instructions, manifest and CI; without a Models line, they run on the strongest model you can start. With no PR yet, call the Skill tool with `open-pr` for a draft.
 
 - **The reader** gets the diff against the base, the spec, the project's Standards, the PR's picks and this list as written. It reports, worst first, with `file:line`, who is hurt, and whether the change brought it or it is older:
   - what the spec asks for that is missing, or that nobody asked for;
@@ -16,9 +16,9 @@ Work in the checkout that holds the branch, at its head. Two fresh subagents che
   - tests removed, weakened or passing with their subject broken;
   - checks silenced, limits lowered, stubs left behind;
   - where the diff touches them, how auth or outside input can be abused, what a migration or API change breaks while old and new run together, and what happens at full size.
-- **The runner** uses the change the way its users do, as the project's Run line says and never against production: each screen it reaches, with real-looking data, at phone and desktop width, its menus open, by keyboard, in its empty, error and long states; each endpoint or command with good, empty and invalid input. It returns pictures or output. Skip it when nothing runs differently, and both when only docs changed.
+- **The runner** uses the change the way its users do, as the project's Run line says and never against production: each screen it reaches, with real-looking data, at phone and desktop width, its menus open, by keyboard, in its empty, error and long states; each endpoint or command with good, empty and invalid input. It returns pictures or output. Skip it when nothing runs differently, and the reader too when only docs changed.
 
-Leave the branch as it is until both have reported: a fix made meanwhile changes the app under the runner. **Then settle each finding** against the code, by the first that fits:
+Leave the branch as it is until all have reported: a fix made meanwhile changes the app under the runner. **Then settle each finding** against the code, by the first that fits:
 
 - **Ask** when the spec doesn't settle it and the fix is a one-way door, or changes who may do what, data already stored or how the product is meant to work. Its Open line ends `(ask)` until the user answers. An older fault like that gets an issue instead.
 - **Fix** it when you can say what right looks like and prove it. That includes an older fault, in a commit of its own.
