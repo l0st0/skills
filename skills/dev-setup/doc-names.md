@@ -14,4 +14,4 @@ Where each kind of fact lives in a project. A file the project already has for i
 | words people mix up | `GLOSSARY.md` | to name something |
 | a choice someone would undo, not knowing why | `docs/adr/0001-<title>.md` | when that choice comes up |
 
-A line goes in the file read least often that still reaches everyone who needs it: a trap in uploads belongs in `docs/uploads.md`, not in the standards. A new file gets its line in the agent instructions, which names the work that calls for it: "**change an upload or its storage**: read `docs/uploads.md`."
+A line goes in the file read least often that still reaches everyone who needs it: a trap in uploads belongs in `docs/uploads.md`, not in the standards. A new file gets a line in the agent instructions that names the work calling for it: "**change an upload or its storage**: read `docs/uploads.md`."
