@@ -1,5 +1,5 @@
 ---
-"l0st0-skills": minor
+"l0st0-skills": patch
 ---
 
 Lessons from finished work now have one clear place, and docs stay short and true.
