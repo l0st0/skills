@@ -1,5 +1,11 @@
 # l0st0-skills
 
+## 0.0.2
+
+### Patch Changes
+
+- [#84](https://github.com/l0st0/skills/pull/84) [`867eb4e`](https://github.com/l0st0/skills/commit/867eb4edb5c1139d86922aa92a0f7413afdecd8c) Thanks [@l0st0](https://github.com/l0st0)! - dev-verify: it settles findings only once the reader and the runner have both reported. The PR's Verified section now names each finding it dropped and why, and lists fixes made after the last check under Not checked.
+
 ## 0.0.1
 
 The first release: a short dev flow for Claude Code and GitHub.
