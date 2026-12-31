@@ -19,7 +19,7 @@ The `dev-*` skills hold the steps. `docs/dev-flow.md` tells them how things are 
    - **Check**: <command before each commit: format, lint, types, the tests the edits reach>
    - **Suite**: <CI, or the command>
    - **Run**: <how to start, seed and sign in; what a local run may write to>
-   - **Standards**: <the docs code and screens are reviewed against, and the glossary>
+   - **Standards**: <the docs code and screens are reviewed against, the glossary, and each doc the agent instructions name for a part the change touches>
    - **Worktree**: <where, and how to ready and remove one>
    - **Ask first**: <what no skill does without the user's word>
    - **Merge**: <who, and how>
@@ -31,7 +31,7 @@ The `dev-*` skills hold the steps. `docs/dev-flow.md` tells them how things are 
    - **Findings**: <where `/dev-retro` puts what is true beyond this project; and what is about a skill, when not on `l0st0/dev-skills`>
    ```
 
-   Once how to run the app takes more than a few lines, it goes into `docs/local-testing.md`, which Run names.
+   A doc the project lacks takes its name from [doc-names.md](doc-names.md). Once how to run the app takes more than a few lines, it goes into one of its own, which Run names, written as [local-testing-guide.md](local-testing-guide.md) says.
    Then read the agent instructions and each doc a line names, and correct what contradicts the flow or another doc, so that each fact stands in one place.
 4. **Point** to it from `AGENTS.md`, or the `CLAUDE.md` that is there: "Before you check, commit, run, merge or deploy a change, read `docs/dev-flow.md`."
 5. **Read [tips.md](tips.md)**, and add each tip whose Applies when holds here to the line or doc it belongs to.
