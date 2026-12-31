@@ -5,7 +5,7 @@
   "description": "A short dev flow for Claude Code and GitHub: skills that take a change from idea to live in any project, and one setup that writes down what is particular to yours",
   "repository": {
     "type": "git",
-    "url": "https://github.com/l0st0/skills"
+    "url": "https://github.com/l0st0/dev-skills"
   },
   "license": "MIT",
   "scripts": {
