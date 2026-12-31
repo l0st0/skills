@@ -25,7 +25,7 @@ The **spec** is one GitHub issue that a fresh session builds without this conver
    ## Edge cases
    - <the case: what happens then>
    ## Starting points
-   - <`path`, prototype branch or reference: what a fresh session would have to search for>
+   - <`path`, reference, or pushed prototype branch and what to match in it: what a fresh session would have to search for>
    ## Before landing
    - <what only a person can do: what, where, when>
    ## Done when
