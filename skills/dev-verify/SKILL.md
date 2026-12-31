@@ -6,7 +6,7 @@ argument-hint: "[PR or branch, defaults to the current one]"
 
 # /dev-verify
 
-Work in the checkout that holds the branch, at its head. Two fresh subagents check the change, side by side, and change nothing. Suite, Run, Standards and Models are lines of the **Dev flow** section in the project's agent instructions; without a Models line, both run on the strongest model you can start. With no PR yet, call the Skill tool with `open-pr` for a draft.
+Work in the checkout that holds the branch, at its head. Two fresh subagents check the change, side by side, and change nothing. Suite, Run, Standards and Models are lines of the project's `docs/dev-flow.md`, or come from its agent instructions, manifest and CI; without a Models line, both run on the strongest model you can start. With no PR yet, call the Skill tool with `open-pr` for a draft.
 
 - **The reader** gets the diff against the base, the spec, the project's Standards, the PR's picks and this list as written. It reports, worst first, with `file:line`, who is hurt, and whether the change brought it or it is older:
   - what the spec asks for that is missing, or that nobody asked for;

@@ -1,6 +1,6 @@
 # Tips
 
-What goes wrong in some projects and not in others. A tip is for a project only when its **Applies when** holds there, checked in the project itself. Then its **Do** goes into the Dev flow line or the doc it belongs to, with the project's own commands. **Used in** says which step it helps.
+What goes wrong in some projects and not in others. A tip is for a project only when its **Applies when** holds there, checked in the project itself. Then its **Do** goes into the `docs/dev-flow.md` line or the doc it belongs to, with the project's own commands. **Used in** says which step it helps.
 
 ## Only CI scans for secrets
 

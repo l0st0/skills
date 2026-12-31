@@ -7,7 +7,7 @@ disable-model-invocation: true
 
 # /dev-queue
 
-Read every open issue of the project, or of each repo named, with its comments, leaving out those labelled `info` or `wayfinder:map`, and check each against the fresh base: a fix may have landed without closing it. With several repos, send one subagent per repo and print one block each. Change nothing until the user answers.
+Read every open issue of the project, or of each repo named, with its comments, leaving out those the Issues line of its `docs/dev-flow.md` names, and check each against the fresh base: a fix may have landed without closing it. With several repos, send one subagent per repo and print one block each. Change nothing until the user answers.
 
 Print one block, most urgent first: what blocks others, then harm to people or their data, then what people gain. One plain line each, saying what changes for whom:
 
