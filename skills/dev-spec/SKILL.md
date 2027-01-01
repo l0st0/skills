@@ -10,9 +10,10 @@ disable-model-invocation: true
 The **spec** is one GitHub issue that a fresh session builds without this conversation. No code changes here.
 
 1. **Look.** Read the project's `docs/dev-flow.md`, and the code, docs, ADRs and issues the idea touches. Say back in a few lines what you understood, and what you found that changes it.
-2. **Decide** in detail, since the build runs without the user. Walk the change through as each kind of person who meets it, and as its data: every state, role, input and size; what happens when a step fails, is repeated, is left halfway or is done by two people at once; and what becomes of what people already have.
-   Ask only what matters and you can't find out: what the change covers first, then what people see, what it costs, what happens to their data, each one-way door (what a revert can't undo once live), what only the user has. Recommend an answer to each. Settle the rest yourself, edge cases included.
-   Logic is settled by example inputs and outputs, a screen by its sections, copy, and empty, error and long states. When a decision stays hard, call the Skill tool with `grilling`, and when only seeing it would settle it, with `prototype`; without them, ask one question at a time, or build a throwaway page.
+2. **Decide** in detail, since the build runs without the user.
+   - **Walk** the change through as each kind of person who meets it, and as its data: every state, role, input and size; what happens when a step fails, is repeated, is left halfway or is done by two people at once; and what becomes of what people already have.
+   - **Ask** only what matters and you can't find out: what the change covers first, then what people see, what it costs, what happens to their data, each one-way door (what a revert can't undo once live), what only the user has. Recommend an answer to each. Decide the rest yourself, edge cases included.
+   - **Settle** logic by example inputs and outputs, and a screen by its sections, copy, and empty, error and long states. When a decision stays hard, call the Skill tool with `grilling`. When only seeing it would settle it, call `prototype`. Without them, ask one question at a time, or build a throwaway page.
 
    Done when each edge case has its answer, and no answer still missing would change what gets built.
 3. **Write** the issue, leaving out empty headings:
