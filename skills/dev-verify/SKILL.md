@@ -6,7 +6,11 @@ argument-hint: "[PR or branch, defaults to the current one]"
 
 # /dev-verify
 
-Work in the checkout that holds the branch, at its head. Fresh subagents, a reader and at least one runner, check the change side by side and change nothing. Suite, Run, Standards and Models are lines of the project's `docs/dev-flow.md`, or come from its agent instructions, manifest and CI; without a Models line, they run on the strongest model you can start. With no PR yet, call the Skill tool with `open-pr` for a draft.
+Work in the checkout that holds the branch, at its head. Suite, Run, Standards and Models are lines of the project's `docs/dev-flow.md`, or come from its agent instructions, manifest and CI. With no PR yet, call the Skill tool with `open-pr` for a draft.
+
+## 1. Check
+
+Fresh subagents, a reader and at least one runner, check the change side by side and change nothing. Without a Models line, they run on the strongest model you can start.
 
 - **The reader** gets the diff against the base, the spec, the project's Standards, the PR's picks and this list as written. It reports, worst first, with `file:line`, who is hurt, and whether the change brought it or it is older:
   - what the spec asks for that is missing, or that nobody asked for;
@@ -18,16 +22,25 @@ Work in the checkout that holds the branch, at its head. Fresh subagents, a read
   - where the diff touches them, how auth or outside input can be abused, what a migration or API change breaks while old and new run together, and what happens at full size.
 - **The runner** uses the change the way its users do, as the project's Run line says and never against production: each screen it reaches, with real-looking data, at phone and desktop width, its menus open, by keyboard, in its empty, error and long states; each endpoint or command with good, empty and invalid input. It returns pictures or output. Skip it when nothing runs differently, and the reader too when only docs changed.
 
-Leave the branch as it is until all have reported: a fix made meanwhile changes the app under the runner. **Then settle each finding** against the code, by the first that fits:
+Until the last report, the app under the runner and the commit stay as they are. Settle the reader's findings as soon as they are in. Where the app runs a finished build, write their fixes meanwhile, uncommitted. Where it serves the source, an edit would reach the runner, so the fixes wait.
 
-- **Ask** when the spec doesn't settle it and the fix is a one-way door, or changes who may do what, data already stored or how the product is meant to work. Its Open line ends `(ask)` until the user answers. An older fault like that gets an issue instead.
-- **Fix** it when you can say what right looks like and prove it. That includes an older fault, in a commit of its own.
-- **File** an issue for an older fault that needs a design or a spec.
-- **Drop** what few would meet and hardly hurts, with a line in the record saying why. Losing data, leaking it or costing money is never that.
+## 2. Settle
 
-When the fixes change behaviour, a fresh reader checks them once and the runner what they reach. What you fix after that goes under Not checked, as seen only by you. Then push and wait until Suite passes on HEAD.
+Take each finding to the code, and settle it by the first that fits:
 
-**Record** it in the PR body, in place of an older record, keeping the user's answers and each Open line that still holds:
+- **Ask** when the fix is a one-way door, needs a design, or changes who may do what, data already stored or how the product is meant to work, and a search of the spec's Decisions, Edge cases and Done when finds no answer ("as today" is one). The finding's Open line ends `(ask)` until the user answers. An older fault like that gets an issue instead.
+- **Fix** it, and its siblings (the same fault in places like it), when you can say what right looks like and prove it. That includes an older fault, in a commit of its own.
+- **Drop** what the code or the spec refutes, or what few would meet and hardly hurts, with a line in the record saying why. Losing data, leaking it or costing money is never that.
+
+## 3. Prove HEAD
+
+When the fixes change what runs, first repeat the steps of every finding you fixed, the reader's too, in the app with the fixes in it. Once each holds, run one second round: a fresh reader on the fixes, and a runner on what they reach. What you fix after that goes under Not checked, as seen only by you.
+
+Then push, and wait until Suite passes on HEAD.
+
+## 4. Record
+
+Write it in the PR body, in place of an older record, keeping the user's answers, and each Open or Dropped line that still holds, the build's too:
 
 ```markdown
 ## Verified
