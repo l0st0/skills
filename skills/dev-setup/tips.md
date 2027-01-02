@@ -50,3 +50,24 @@ What goes wrong in some projects and not in others. A tip is for a project only 
 - **Goes wrong:** each step ends in a fixed sleep, and a loop over widths, themes or states starts before its script has worked once. Most of the check is then waiting, and a loop with a mistake in it runs twice.
 - **Do:** name in the local testing guide what shows that a slow screen is ready, such as a text or an element, and have checks wait for that. Run one combination first, and the rest once its output is right.
 - **Used in:** verify, running the app.
+
+## Tests stay green with their subject broken
+
+- **Applies when:** a mutation testing tool exists for the project's test runner, such as Stryker for Vitest or Jest, and neither a check nor a doc has it run.
+- **Goes wrong:** tests pass with a condition flipped or a guard removed, and only a user finds out. A tool that runs one of several test configs can run no mutants in the code the others test, and still exit clean.
+- **Do:** once the change is committed, mutation-test only the code it changed, through every test config that reaches it, and see in the output that mutants ran. Each mutant that no config's tests caught gets a test, or is seen to change nothing a caller observes. Where no tool is installed, offer one before you write this down, and leave the tip out on a no.
+- **Used in:** build, rereading the diff.
+
+## The app saves while the person goes on
+
+- **Applies when:** code auto-saves, retries or queues writes while the person keeps working.
+- **Goes wrong:** example tests play the orders their author thought of, and what was entered is lost without a word in another, such as leaving the page before the save lands.
+- **Do:** add a property test that plays the person's acts and the server's answers in random order and checks, once every answer is in, that what was entered last is stored or the person is told. See it go red on a fault you plant. Turn each failing order it finds into an example test, since a rare one turns up only in some runs. Where no property testing library is installed, such as fast-check, offer one before you write this down, and leave the tip out on a no.
+- **Used in:** build, writing the tests.
+
+## A pattern that is slow on crafted text
+
+- **Applies when:** server code runs regular expressions over what users type or upload, in a language whose engine backtracks (JavaScript, Python and Java do, Go and Rust don't), and no check looks for slow ones.
+- **Goes wrong:** a pattern that is instant on normal text takes seconds or minutes on a crafted one, and blocks the server for everyone. Tests with honest text stay green.
+- **Do:** offer a lint rule that finds them, such as `slow-regex` and `super-linear-regex` of `eslint-plugin-sonarjs`. Then write down what no rule covers, which is at least each pattern built at run time: time a new or changed one on the longest text the app accepts, or 100,000 characters where nothing caps it, made to almost match, and rewrite it when it takes over 100 ms.
+- **Used in:** build, rereading the diff; verify, the review.

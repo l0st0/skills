@@ -30,6 +30,7 @@ When you need them:
 
 | Skill | What it does |
 | --- | --- |
+| `/dev-docs` | checks your project's docs and own skills against the code, and corrects what misleads an agent |
 | `/dev-queue` | sorts your open issues into what to build, decide, do yourself or close |
 | `/dev-retro` | finds what went wrong or took too long in finished work and proposes how to fix it |
 | `/dev-verify` | checks a branch you built another way |
