@@ -1,7 +1,7 @@
 {
   "name": "l0st0-skills",
   "description": "A short dev flow for Claude Code and GitHub: skills that take a change from idea to live in any project, and one setup that writes down what is particular to yours; and cut the tests that catch nothing",
-  "version": "0.0.6",
+  "version": "0.0.7",
   "author": {
     "name": "l0st0"
   },
