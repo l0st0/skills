@@ -31,7 +31,7 @@ disable-model-invocation: true
    | one word taken two ways | the project's glossary |
    | a choice someone would undo, not knowing why | an ADR, where it meets the project's bar for one |
 
-   A doc or check gets the smallest edit that would have prevented it, in place of the line it corrects. A doc the project lacks takes its name from [doc-names.md](../dev-setup/doc-names.md).
+   A doc or check gets the smallest edit that would have prevented it, in place of the line it corrects. [project-docs.md](../dev-setup/project-docs.md) says how a line is written, and what a doc the project lacks is called.
 4. **Show** each run's times on one line, then the list, harm to users first, then cost to the run: what happened, the proof, the place and the exact change, then what you dropped and why. Ask in one round. Make what the user picked on a branch from the fresh base of each repo it touches, through `open-pr`, and file a skill change as its issue.
 5. **Record.** Comment on each PR you read, so the next retro skips it and can count what came back:
 
